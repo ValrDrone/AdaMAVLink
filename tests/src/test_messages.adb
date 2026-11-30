@@ -28,6 +28,8 @@ with MAVLink.Messages.Param_Request_List;
 with MAVLink.Messages.Param_Request_Read;
 with MAVLink.Messages.Param_Value;
 with MAVLink.Messages.Param_Set;
+with MAVLink.Messages.Component_Metadata;
+with MAVLink.Messages.File_Transfer_Protocol;
 
 --  Every generated message against frames encoded by pymavlink: Pack and
 --  Encode give pymavlink's bytes, and Push and Unpack give the content back.
@@ -444,5 +446,39 @@ begin
       Check (MAVLink.Messages.Param_Set.Unpack (Received (P)) = C, "PARAM_SET unpacks");
    end;
 
-   Ada.Text_IO.Put_Line ("23 generated messages match pymavlink");
+   --  COMPONENT_METADATA
+   declare
+      use type MAVLink.Messages.Component_Metadata.Content;
+      C : constant MAVLink.Messages.Component_Metadata.Content :=
+        (Time_Boot_Ms => 3155945159, File_Crc => 4135072026, Uri => [114, 90, 75, 100, 95, 81, 35, 37, 71, 109, 53, 106, 67, 58, 122, 49, 70, 117, 50, 107, 53, 37, 97, 107, 83, 94, 95, 55, 123, 102, 115, 95, 44, 122, 122, 68, 122, 37, 66, 46, 91, 86, 96, 39, 76, 117, 67, 115, 94, 92, 123, 80, 76, 105, 37, 123, 67, 80, 97, 121, 89, 108, 78, 68, 86, 75, 76, 82, 60, 73, 41, 63, 68, 34, 54, 112, 85, 73, 86, 73, 121, 123, 66, 114, 121, 88, 84, 45, 73, 87, 63, 107, 72, 83, 67, 118, 75, 120, 50, 73]);
+      Expected : constant Byte_Array (1 .. 120) :=
+        [16#FD#, 16#6C#, 16#00#, 16#00#, 16#17#, 16#01#, 16#01#, 16#8D#, 16#01#, 16#00#, 16#C7#, 16#E6#, 16#1B#, 16#BC#, 16#1A#, 16#31#, 16#78#, 16#F6#, 16#72#, 16#5A#, 16#4B#, 16#64#, 16#5F#, 16#51#, 16#23#, 16#25#, 16#47#, 16#6D#, 16#35#, 16#6A#, 16#43#, 16#3A#, 16#7A#, 16#31#, 16#46#, 16#75#, 16#32#, 16#6B#, 16#35#, 16#25#, 16#61#, 16#6B#, 16#53#, 16#5E#, 16#5F#, 16#37#, 16#7B#, 16#66#, 16#73#, 16#5F#, 16#2C#, 16#7A#, 16#7A#, 16#44#, 16#7A#, 16#25#, 16#42#, 16#2E#, 16#5B#, 16#56#, 16#60#, 16#27#, 16#4C#, 16#75#, 16#43#, 16#73#, 16#5E#, 16#5C#, 16#7B#, 16#50#, 16#4C#, 16#69#, 16#25#, 16#7B#, 16#43#, 16#50#, 16#61#, 16#79#, 16#59#, 16#6C#, 16#4E#, 16#44#, 16#56#, 16#4B#, 16#4C#, 16#52#, 16#3C#, 16#49#, 16#29#, 16#3F#, 16#44#, 16#22#, 16#36#, 16#70#, 16#55#, 16#49#, 16#56#, 16#49#, 16#79#, 16#7B#, 16#42#, 16#72#, 16#79#, 16#58#, 16#54#, 16#2D#, 16#49#, 16#57#, 16#3F#, 16#6B#, 16#48#, 16#53#, 16#43#, 16#76#, 16#4B#, 16#78#, 16#32#, 16#49#, 16#39#, 16#D9#];
+   begin
+      Encode
+        ((Sequence => 23, System => 1, Component => 1, Id => MAVLink.Messages.Component_Metadata.Id,
+          Compat_Flags => 0),
+         MAVLink.Messages.Component_Metadata.Pack (C), Frame, Last);
+      Check (Frame (1 .. Last) = Expected, "COMPONENT_METADATA encodes as pymavlink");
+      Check (Feed (Expected) = Message_Ready, "COMPONENT_METADATA parses");
+      Check (MAVLink.Messages.Component_Metadata.Unpack (Received (P)) = C, "COMPONENT_METADATA unpacks");
+   end;
+
+   --  FILE_TRANSFER_PROTOCOL
+   declare
+      use type MAVLink.Messages.File_Transfer_Protocol.Content;
+      C : constant MAVLink.Messages.File_Transfer_Protocol.Content :=
+        (Target_Network => 241, Target_System => 196, Target_Component => 63, Payload => [177, 133, 212, 103, 245, 161, 75, 66, 238, 172, 64, 11, 59, 162, 64, 37, 21, 148, 22, 113, 185, 115, 78, 69, 35, 84, 110, 97, 81, 104, 108, 43, 11, 183, 208, 150, 62, 107, 46, 195, 46, 204, 137, 63, 145, 177, 97, 25, 5, 148, 27, 58, 75, 54, 251, 221, 93, 86, 215, 3, 8, 183, 3, 38, 170, 157, 207, 28, 192, 72, 164, 30, 233, 147, 120, 46, 215, 120, 201, 51, 177, 41, 153, 170, 98, 57, 9, 168, 51, 5, 60, 133, 63, 251, 41, 233, 129, 164, 179, 209, 41, 235, 82, 105, 13, 150, 166, 195, 42, 54, 172, 170, 24, 6, 213, 134, 130, 26, 224, 31, 221, 124, 242, 242, 134, 34, 251, 236, 17, 127, 66, 241, 248, 13, 45, 206, 166, 170, 134, 55, 207, 59, 96, 144, 99, 120, 61, 7, 44, 74, 141, 153, 253, 124, 157, 220, 60, 85, 13, 210, 174, 157, 47, 87, 116, 40, 74, 109, 42, 226, 154, 54, 244, 52, 67, 109, 13, 180, 161, 46, 171, 55, 95, 35, 85, 197, 224, 210, 180, 161, 93, 201, 170, 84, 158, 43, 220, 193, 111, 224, 172, 71, 200, 147, 194, 193, 2, 61, 209, 25, 223, 68, 182, 47, 106, 207, 44, 145, 220, 190, 224, 221, 192, 218, 58, 41, 28, 32, 206, 72, 62, 4, 26, 183, 151, 242, 129, 115, 140, 206, 79, 179, 35, 94, 226, 186, 208, 111, 7, 242, 1]);
+      Expected : constant Byte_Array (1 .. 266) :=
+        [16#FD#, 16#FE#, 16#00#, 16#00#, 16#18#, 16#01#, 16#01#, 16#6E#, 16#00#, 16#00#, 16#F1#, 16#C4#, 16#3F#, 16#B1#, 16#85#, 16#D4#, 16#67#, 16#F5#, 16#A1#, 16#4B#, 16#42#, 16#EE#, 16#AC#, 16#40#, 16#0B#, 16#3B#, 16#A2#, 16#40#, 16#25#, 16#15#, 16#94#, 16#16#, 16#71#, 16#B9#, 16#73#, 16#4E#, 16#45#, 16#23#, 16#54#, 16#6E#, 16#61#, 16#51#, 16#68#, 16#6C#, 16#2B#, 16#0B#, 16#B7#, 16#D0#, 16#96#, 16#3E#, 16#6B#, 16#2E#, 16#C3#, 16#2E#, 16#CC#, 16#89#, 16#3F#, 16#91#, 16#B1#, 16#61#, 16#19#, 16#05#, 16#94#, 16#1B#, 16#3A#, 16#4B#, 16#36#, 16#FB#, 16#DD#, 16#5D#, 16#56#, 16#D7#, 16#03#, 16#08#, 16#B7#, 16#03#, 16#26#, 16#AA#, 16#9D#, 16#CF#, 16#1C#, 16#C0#, 16#48#, 16#A4#, 16#1E#, 16#E9#, 16#93#, 16#78#, 16#2E#, 16#D7#, 16#78#, 16#C9#, 16#33#, 16#B1#, 16#29#, 16#99#, 16#AA#, 16#62#, 16#39#, 16#09#, 16#A8#, 16#33#, 16#05#, 16#3C#, 16#85#, 16#3F#, 16#FB#, 16#29#, 16#E9#, 16#81#, 16#A4#, 16#B3#, 16#D1#, 16#29#, 16#EB#, 16#52#, 16#69#, 16#0D#, 16#96#, 16#A6#, 16#C3#, 16#2A#, 16#36#, 16#AC#, 16#AA#, 16#18#, 16#06#, 16#D5#, 16#86#, 16#82#, 16#1A#, 16#E0#, 16#1F#, 16#DD#, 16#7C#, 16#F2#, 16#F2#, 16#86#, 16#22#, 16#FB#, 16#EC#, 16#11#, 16#7F#, 16#42#, 16#F1#, 16#F8#, 16#0D#, 16#2D#, 16#CE#, 16#A6#, 16#AA#, 16#86#, 16#37#, 16#CF#, 16#3B#, 16#60#, 16#90#, 16#63#, 16#78#, 16#3D#, 16#07#, 16#2C#, 16#4A#, 16#8D#, 16#99#, 16#FD#, 16#7C#, 16#9D#, 16#DC#, 16#3C#, 16#55#, 16#0D#, 16#D2#, 16#AE#, 16#9D#, 16#2F#, 16#57#, 16#74#, 16#28#, 16#4A#, 16#6D#, 16#2A#, 16#E2#, 16#9A#, 16#36#, 16#F4#, 16#34#, 16#43#, 16#6D#, 16#0D#, 16#B4#, 16#A1#, 16#2E#, 16#AB#, 16#37#, 16#5F#, 16#23#, 16#55#, 16#C5#, 16#E0#, 16#D2#, 16#B4#, 16#A1#, 16#5D#, 16#C9#, 16#AA#, 16#54#, 16#9E#, 16#2B#, 16#DC#, 16#C1#, 16#6F#, 16#E0#, 16#AC#, 16#47#, 16#C8#, 16#93#, 16#C2#, 16#C1#, 16#02#, 16#3D#, 16#D1#, 16#19#, 16#DF#, 16#44#, 16#B6#, 16#2F#, 16#6A#, 16#CF#, 16#2C#, 16#91#, 16#DC#, 16#BE#, 16#E0#, 16#DD#, 16#C0#, 16#DA#, 16#3A#, 16#29#, 16#1C#, 16#20#, 16#CE#, 16#48#, 16#3E#, 16#04#, 16#1A#, 16#B7#, 16#97#, 16#F2#, 16#81#, 16#73#, 16#8C#, 16#CE#, 16#4F#, 16#B3#, 16#23#, 16#5E#, 16#E2#, 16#BA#, 16#D0#, 16#6F#, 16#07#, 16#F2#, 16#01#, 16#8B#, 16#8A#];
+   begin
+      Encode
+        ((Sequence => 24, System => 1, Component => 1, Id => MAVLink.Messages.File_Transfer_Protocol.Id,
+          Compat_Flags => 0),
+         MAVLink.Messages.File_Transfer_Protocol.Pack (C), Frame, Last);
+      Check (Frame (1 .. Last) = Expected, "FILE_TRANSFER_PROTOCOL encodes as pymavlink");
+      Check (Feed (Expected) = Message_Ready, "FILE_TRANSFER_PROTOCOL parses");
+      Check (MAVLink.Messages.File_Transfer_Protocol.Unpack (Received (P)) = C, "FILE_TRANSFER_PROTOCOL unpacks");
+   end;
+
+   Ada.Text_IO.Put_Line ("25 generated messages match pymavlink");
 end Test_Messages;

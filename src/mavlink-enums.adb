@@ -949,6 +949,38 @@ package body MAVLink.Enums is
          return Result;
    end From_Computer_Status_Flags;
 
+   function Is_Known_Comp_Metadata_Type (Value : Unsigned_8) return Boolean is
+   begin
+      case Value is
+         when 5 | 2 | 4 | 0 | 1 | 3 =>
+            return True;
+         when others =>
+            return False;
+      end case;
+   end Is_Known_Comp_Metadata_Type;
+
+   function To_Comp_Metadata_Type (Value : Unsigned_8) return Comp_Metadata_Type is
+      Result : Comp_Metadata_Type := Comp_Metadata_Type_Actuators;
+   begin
+      case Value is
+         when 5 =>
+            Result := Comp_Metadata_Type_Actuators;
+         when 2 =>
+            Result := Comp_Metadata_Type_Commands;
+         when 4 =>
+            Result := Comp_Metadata_Type_Events;
+         when 0 =>
+            Result := Comp_Metadata_Type_General;
+         when 1 =>
+            Result := Comp_Metadata_Type_Parameter;
+         when 3 =>
+            Result := Comp_Metadata_Type_Peripherals;
+         when others =>
+            null;
+      end case;
+      return Result;
+   end To_Comp_Metadata_Type;
+
    function To_Engine_Control_Options (Value : Unsigned_8) return Engine_Control_Options is
    begin
       return (

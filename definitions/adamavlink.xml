@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!-- common.xml, plus what the MAVLink project's common.xml defines after
+     the version pymavlink 2.4.50 ships (README.md). Each definition here is
+     the MAVLink project's (MIT), checked against its generated C library,
+     c_library_v2 common/: COMPONENT_METADATA is message 397, 108 bytes,
+     CRC_EXTRA 182. Remove an entry once the vendored common.xml has it. -->
+<mavlink>
+  <include>common.xml</include>
+  <version>3</version>
+  <dialect>0</dialect>
+  <enums>
+    <enum name="COMP_METADATA_TYPE">
+      <description>Supported component metadata types. These are used in the "general" metadata file returned by COMPONENT_METADATA to provide information about supported metadata types. The types are not used directly in MAVLink messages.</description>
+      <entry value="0" name="COMP_METADATA_TYPE_GENERAL">
+        <description>General information about the component. General metadata includes information about other metadata types supported by the component. Files of this type must be supported, and must be downloadable from vehicle using a MAVLink FTP URI.</description>
+      </entry>
+      <entry value="1" name="COMP_METADATA_TYPE_PARAMETER">
+        <description>Parameter meta data.</description>
+      </entry>
+      <entry value="2" name="COMP_METADATA_TYPE_COMMANDS">
+        <description>Meta data that specifies which commands and command parameters the vehicle supports. (WIP)</description>
+      </entry>
+      <entry value="3" name="COMP_METADATA_TYPE_PERIPHERALS">
+        <description>Meta data that specifies external non-MAVLink peripherals.</description>
+      </entry>
+      <entry value="4" name="COMP_METADATA_TYPE_EVENTS">
+        <description>Meta data for the events interface.</description>
+      </entry>
+      <entry value="5" name="COMP_METADATA_TYPE_ACTUATORS">
+        <description>Meta data for actuator configuration (motors, servos and vehicle geometry) and testing.</description>
+      </entry>
+    </enum>
+  </enums>
+  <messages>
+    <message id="397" name="COMPONENT_METADATA">
+      <description>Component metadata message, which may be requested using MAV_CMD_REQUEST_MESSAGE. It contains the MAVLink FTP URI and CRC of the component's general metadata file, which lists the other metadata types the component supports and where to find them.</description>
+      <field type="uint32_t" name="time_boot_ms" units="ms">Timestamp (time since system boot).</field>
+      <field type="uint32_t" name="file_crc">CRC32 of the general metadata file.</field>
+      <field type="char[100]" name="uri">MAVLink FTP URI for the general metadata file (COMP_METADATA_TYPE_GENERAL), which may be compressed with xz. The file contains general component metadata, and may contain URI links for additional metadata (see COMP_METADATA_TYPE). The information is static from boot, and may be generated at either compile or runtime. The string needs to be zero terminated.</field>
+    </message>
+  </messages>
+</mavlink>

@@ -454,6 +454,25 @@ package MAVLink.Enums is
    function To_Computer_Status_Flags (Value : Unsigned_8) return Computer_Status_Flags;
    function From_Computer_Status_Flags (F : Computer_Status_Flags) return Unsigned_8;
 
+   --  Supported component metadata types. These are used in the "general"
+   --  metadata file returned by COMPONENT_METADATA to provide information
+   --  about supported metadata types. The types are not used directly in
+   --  MAVLink messages.
+   type Comp_Metadata_Type is
+      (Comp_Metadata_Type_Actuators,   --  5
+       Comp_Metadata_Type_Commands,   --  2
+       Comp_Metadata_Type_Events,   --  4
+       Comp_Metadata_Type_General,   --  0
+       Comp_Metadata_Type_Parameter,   --  1
+       Comp_Metadata_Type_Peripherals);   --  3
+
+   --  Whether Value is one of this enumeration's values.
+   function Is_Known_Comp_Metadata_Type (Value : Unsigned_8) return Boolean;
+
+   --  Value as the enumeration; Pre: a value this build knows.
+   function To_Comp_Metadata_Type (Value : Unsigned_8) return Comp_Metadata_Type
+   with Pre => Is_Known_Comp_Metadata_Type (Value);
+
    --  Engine control options
    type Engine_Control_Options is record
       Allow_Start_While_Disarmed       : Boolean := False;   -- 1

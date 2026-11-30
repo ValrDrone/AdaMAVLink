@@ -37,3 +37,8 @@ PARAM_REQUEST_LIST
 PARAM_REQUEST_READ
 PARAM_VALUE
 PARAM_SET
+
+# Component information: where the vehicle's metadata files are
+# (answers MAV_CMD_REQUEST_MESSAGE), and the file transfer that reads them
+COMPONENT_METADATA
+FILE_TRANSFER_PROTOCOL

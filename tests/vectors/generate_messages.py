@@ -7,12 +7,18 @@ writes an Ada check that Pack + Encode give the same bytes and that Push +
 Unpack give the same content back. It first checks that the generator's
 CRC_EXTRA and payload length agree with pymavlink's. Only pymavlink's
 output is used; no pymavlink code is part of the library.
+
+A message pymavlink 2.4.50 does not ship (definitions/adamavlink.xml) is
+encoded by a dialect pymavlink's own generator, mavgen, builds from that
+file: still an implementation independent of this one.
 """
 
+import importlib.util
 import os
 import random
 import struct
 import sys
+import tempfile
 from pathlib import Path
 
 os.environ["MAVLINK20"] = "1"
@@ -22,6 +28,27 @@ sys.path.insert(0, str(ROOT / "generator"))
 
 import adamavlink_gen as gen  # noqa: E402
 from pymavlink.dialects.v20 import common as m  # noqa: E402
+from pymavlink.generator import mavgen  # noqa: E402
+
+
+def built_dialect():
+    """pymavlink's mavgen run on definitions/adamavlink.xml."""
+    out = Path(tempfile.mkdtemp(prefix="adamavlink-dialect-")) / "adamavlink.py"
+    opts = mavgen.Opts(str(out), wire_protocol="2.0", language="Python3", validate=False)
+    mavgen.mavgen(opts, [str(ROOT / "definitions" / "adamavlink.xml")])
+    spec = importlib.util.spec_from_file_location("adamavlink_dialect", out)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+built = built_dialect()
+
+
+def dialect_for(name):
+    """pymavlink's shipped common dialect, or the built one for a message
+    it does not ship."""
+    return m if hasattr(m, "MAVLink_" + name.lower() + "_message") else built
 
 
 class Sink:
@@ -56,7 +83,8 @@ def value(rng, field):
 
 
 def case(rng, message, sequence):
-    cls = getattr(m, "MAVLink_" + message.name.lower() + "_message")
+    d = dialect_for(message.name)
+    cls = getattr(d, "MAVLink_" + message.name.lower() + "_message")
     if cls.crc_extra != message.crc_extra:
         raise SystemExit(f"{message.name}: CRC_EXTRA {message.crc_extra}, pymavlink {cls.crc_extra}")
     if cls.unpacker.size != message.length:
@@ -77,7 +105,7 @@ def case(rng, message, sequence):
             ada.append(f"{f.ada_name} => {a}")
 
     sink = Sink()
-    mav = m.MAVLink(sink, srcSystem=1, srcComponent=1)
+    mav = d.MAVLink(sink, srcSystem=1, srcComponent=1)
     mav.seq = sequence
     mav.send(cls(*args))
     frame = ", ".join("16#%02X#" % b for b in sink.data)
@@ -103,7 +131,7 @@ def case(rng, message, sequence):
 
 
 def main():
-    messages, _enums = gen.read_definitions(ROOT / "definitions" / "common.xml")
+    messages, _enums = gen.read_definitions(ROOT / "definitions" / "adamavlink.xml")
     names = gen.read_selection(ROOT / "generator" / "messages.txt")
     rng = random.Random(20261120)
     cases = [case(rng, messages[n], i % 256) for i, n in enumerate(names)]
