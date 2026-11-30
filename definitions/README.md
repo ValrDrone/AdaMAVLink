@@ -6,8 +6,16 @@ in pymavlink 2.4.50 (`pymavlink/message_definitions/v1.0`), unchanged apart
 from line endings (CRLF there, LF here). The
 MAVLink project releases its XML message definitions under the MIT licence.
 
-`generator/adamavlink_gen.py` reads them; nothing else in the library
-depends on them at build time.
+`adamavlink.xml` includes `common.xml` and adds what the MAVLink project's
+common.xml defines after that version: COMPONENT_METADATA (397) and the
+COMP_METADATA_TYPE enum, as the MAVLink project defines them (MIT), checked
+against its generated C library (c_library_v2 common/: 108 bytes,
+CRC_EXTRA 182). pymavlink 2.4.50 has neither, so `make vectors-messages`
+encodes them with a dialect pymavlink's mavgen builds from `adamavlink.xml`.
+Drop an entry once the vendored common.xml has it.
+
+`generator/adamavlink_gen.py` reads `adamavlink.xml` and what it includes;
+nothing else in the library depends on them at build time.
 
 SHA-256 (with LF line endings):
 

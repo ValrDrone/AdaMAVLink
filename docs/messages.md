@@ -1,6 +1,6 @@
 # Messages
 
-Generated from `definitions/common.xml` by
+Generated from `definitions/adamavlink.xml` by
 `generator/adamavlink_gen.py` (`make generate`); the selection is
 `generator/messages.txt`.
 
@@ -26,6 +26,8 @@ Generated from `definitions/common.xml` by
 | COMMAND_INT | 75 | `MAVLink.Messages.Command_Int` | 35 | 158 |
 | COMMAND_LONG | 76 | `MAVLink.Messages.Command_Long` | 33 | 152 |
 | COMMAND_ACK | 77 | `MAVLink.Messages.Command_Ack` | 10 | 143 |
+| FILE_TRANSFER_PROTOCOL | 110 | `MAVLink.Messages.File_Transfer_Protocol` | 254 | 84 |
 | AUTOPILOT_VERSION | 148 | `MAVLink.Messages.Autopilot_Version` | 78 | 178 |
 | HOME_POSITION | 242 | `MAVLink.Messages.Home_Position` | 60 | 104 |
 | STATUSTEXT | 253 | `MAVLink.Messages.Statustext` | 54 | 83 |
+| COMPONENT_METADATA | 397 | `MAVLink.Messages.Component_Metadata` | 108 | 182 |
