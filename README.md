@@ -19,6 +19,9 @@ one from it, with the handshake, sequencing and retries in a state
 machine. The caller supplies the transport, the clock and the items.
 `MAVLink.Link` stamps outgoing frames with a sender identity and sequence
 number and dispatches received messages through a static handler table.
+`MAVLink.FTP` lays out FILE_TRANSFER_PROTOCOL's payload as MAVLink FTP v1
+has it (header, offset, up to 239 data bytes), with the opcodes and NAK
+codes, for a server or a client of the caller's own.
 
 ## Use
 
