@@ -30,6 +30,12 @@ with MAVLink.Messages.Param_Value;
 with MAVLink.Messages.Param_Set;
 with MAVLink.Messages.Component_Metadata;
 with MAVLink.Messages.File_Transfer_Protocol;
+with MAVLink.Messages.Log_Request_List;
+with MAVLink.Messages.Log_Entry;
+with MAVLink.Messages.Log_Request_Data;
+with MAVLink.Messages.Log_Data;
+with MAVLink.Messages.Log_Erase;
+with MAVLink.Messages.Log_Request_End;
 
 --  Every generated message against frames encoded by pymavlink: Pack and
 --  Encode give pymavlink's bytes, and Push and Unpack give the content back.
@@ -480,5 +486,107 @@ begin
       Check (MAVLink.Messages.File_Transfer_Protocol.Unpack (Received (P)) = C, "FILE_TRANSFER_PROTOCOL unpacks");
    end;
 
-   Ada.Text_IO.Put_Line ("25 generated messages match pymavlink");
+   --  LOG_REQUEST_LIST
+   declare
+      use type MAVLink.Messages.Log_Request_List.Content;
+      C : constant MAVLink.Messages.Log_Request_List.Content :=
+        (Target_System => 219, Target_Component => 87, Start => 31024, End_Field => 19337);
+      Expected : constant Byte_Array (1 .. 18) :=
+        [16#FD#, 16#06#, 16#00#, 16#00#, 16#19#, 16#01#, 16#01#, 16#75#, 16#00#, 16#00#, 16#30#, 16#79#, 16#89#, 16#4B#, 16#DB#, 16#57#, 16#06#, 16#FA#];
+   begin
+      Encode
+        ((Sequence => 25, System => 1, Component => 1, Id => MAVLink.Messages.Log_Request_List.Id,
+          Compat_Flags => 0),
+         MAVLink.Messages.Log_Request_List.Pack (C), Frame, Last);
+      Check (Frame (1 .. Last) = Expected, "LOG_REQUEST_LIST encodes as pymavlink");
+      Check (Feed (Expected) = Message_Ready, "LOG_REQUEST_LIST parses");
+      Check (MAVLink.Messages.Log_Request_List.Unpack (Received (P)) = C, "LOG_REQUEST_LIST unpacks");
+   end;
+
+   --  LOG_ENTRY
+   declare
+      use type MAVLink.Messages.Log_Entry.Content;
+      C : constant MAVLink.Messages.Log_Entry.Content :=
+        (Id => 62381, Num_Logs => 54822, Last_Log_Num => 52052, Time_Utc => 3751041486, Size => 996354972);
+      Expected : constant Byte_Array (1 .. 26) :=
+        [16#FD#, 16#0E#, 16#00#, 16#00#, 16#1A#, 16#01#, 16#01#, 16#76#, 16#00#, 16#00#, 16#CE#, 16#59#, 16#94#, 16#DF#, 16#9C#, 16#2B#, 16#63#, 16#3B#, 16#AD#, 16#F3#, 16#26#, 16#D6#, 16#54#, 16#CB#, 16#27#, 16#62#];
+   begin
+      Encode
+        ((Sequence => 26, System => 1, Component => 1, Id => MAVLink.Messages.Log_Entry.Id,
+          Compat_Flags => 0),
+         MAVLink.Messages.Log_Entry.Pack (C), Frame, Last);
+      Check (Frame (1 .. Last) = Expected, "LOG_ENTRY encodes as pymavlink");
+      Check (Feed (Expected) = Message_Ready, "LOG_ENTRY parses");
+      Check (MAVLink.Messages.Log_Entry.Unpack (Received (P)) = C, "LOG_ENTRY unpacks");
+   end;
+
+   --  LOG_REQUEST_DATA
+   declare
+      use type MAVLink.Messages.Log_Request_Data.Content;
+      C : constant MAVLink.Messages.Log_Request_Data.Content :=
+        (Target_System => 16, Target_Component => 99, Id => 6527, Ofs => 4117439936, Count => 1627327327);
+      Expected : constant Byte_Array (1 .. 24) :=
+        [16#FD#, 16#0C#, 16#00#, 16#00#, 16#1B#, 16#01#, 16#01#, 16#77#, 16#00#, 16#00#, 16#C0#, 16#25#, 16#6B#, 16#F5#, 16#5F#, 16#0B#, 16#FF#, 16#60#, 16#7F#, 16#19#, 16#10#, 16#63#, 16#BB#, 16#4E#];
+   begin
+      Encode
+        ((Sequence => 27, System => 1, Component => 1, Id => MAVLink.Messages.Log_Request_Data.Id,
+          Compat_Flags => 0),
+         MAVLink.Messages.Log_Request_Data.Pack (C), Frame, Last);
+      Check (Frame (1 .. Last) = Expected, "LOG_REQUEST_DATA encodes as pymavlink");
+      Check (Feed (Expected) = Message_Ready, "LOG_REQUEST_DATA parses");
+      Check (MAVLink.Messages.Log_Request_Data.Unpack (Received (P)) = C, "LOG_REQUEST_DATA unpacks");
+   end;
+
+   --  LOG_DATA
+   declare
+      use type MAVLink.Messages.Log_Data.Content;
+      C : constant MAVLink.Messages.Log_Data.Content :=
+        (Id => 55553, Ofs => 4038589379, Count => 189, Data => [155, 152, 234, 54, 193, 87, 115, 88, 64, 67, 219, 152, 179, 175, 112, 113, 77, 15, 124, 67, 13, 75, 237, 93, 250, 83, 33, 107, 34, 189, 127, 165, 20, 227, 44, 30, 92, 57, 177, 225, 87, 97, 169, 66, 33, 167, 41, 254, 25, 214, 67, 150, 90, 108, 82, 57, 20, 16, 205, 248, 172, 185, 73, 219, 194, 5, 58, 75, 26, 127, 105, 129, 182, 142, 152, 181, 66, 117, 219, 42, 203, 152, 52, 66, 195, 167, 6, 35, 84, 225]);
+      Expected : constant Byte_Array (1 .. 109) :=
+        [16#FD#, 16#61#, 16#00#, 16#00#, 16#1C#, 16#01#, 16#01#, 16#78#, 16#00#, 16#00#, 16#C3#, 16#FB#, 16#B7#, 16#F0#, 16#01#, 16#D9#, 16#BD#, 16#9B#, 16#98#, 16#EA#, 16#36#, 16#C1#, 16#57#, 16#73#, 16#58#, 16#40#, 16#43#, 16#DB#, 16#98#, 16#B3#, 16#AF#, 16#70#, 16#71#, 16#4D#, 16#0F#, 16#7C#, 16#43#, 16#0D#, 16#4B#, 16#ED#, 16#5D#, 16#FA#, 16#53#, 16#21#, 16#6B#, 16#22#, 16#BD#, 16#7F#, 16#A5#, 16#14#, 16#E3#, 16#2C#, 16#1E#, 16#5C#, 16#39#, 16#B1#, 16#E1#, 16#57#, 16#61#, 16#A9#, 16#42#, 16#21#, 16#A7#, 16#29#, 16#FE#, 16#19#, 16#D6#, 16#43#, 16#96#, 16#5A#, 16#6C#, 16#52#, 16#39#, 16#14#, 16#10#, 16#CD#, 16#F8#, 16#AC#, 16#B9#, 16#49#, 16#DB#, 16#C2#, 16#05#, 16#3A#, 16#4B#, 16#1A#, 16#7F#, 16#69#, 16#81#, 16#B6#, 16#8E#, 16#98#, 16#B5#, 16#42#, 16#75#, 16#DB#, 16#2A#, 16#CB#, 16#98#, 16#34#, 16#42#, 16#C3#, 16#A7#, 16#06#, 16#23#, 16#54#, 16#E1#, 16#09#, 16#24#];
+   begin
+      Encode
+        ((Sequence => 28, System => 1, Component => 1, Id => MAVLink.Messages.Log_Data.Id,
+          Compat_Flags => 0),
+         MAVLink.Messages.Log_Data.Pack (C), Frame, Last);
+      Check (Frame (1 .. Last) = Expected, "LOG_DATA encodes as pymavlink");
+      Check (Feed (Expected) = Message_Ready, "LOG_DATA parses");
+      Check (MAVLink.Messages.Log_Data.Unpack (Received (P)) = C, "LOG_DATA unpacks");
+   end;
+
+   --  LOG_ERASE
+   declare
+      use type MAVLink.Messages.Log_Erase.Content;
+      C : constant MAVLink.Messages.Log_Erase.Content :=
+        (Target_System => 165, Target_Component => 26);
+      Expected : constant Byte_Array (1 .. 14) :=
+        [16#FD#, 16#02#, 16#00#, 16#00#, 16#1D#, 16#01#, 16#01#, 16#79#, 16#00#, 16#00#, 16#A5#, 16#1A#, 16#A4#, 16#F3#];
+   begin
+      Encode
+        ((Sequence => 29, System => 1, Component => 1, Id => MAVLink.Messages.Log_Erase.Id,
+          Compat_Flags => 0),
+         MAVLink.Messages.Log_Erase.Pack (C), Frame, Last);
+      Check (Frame (1 .. Last) = Expected, "LOG_ERASE encodes as pymavlink");
+      Check (Feed (Expected) = Message_Ready, "LOG_ERASE parses");
+      Check (MAVLink.Messages.Log_Erase.Unpack (Received (P)) = C, "LOG_ERASE unpacks");
+   end;
+
+   --  LOG_REQUEST_END
+   declare
+      use type MAVLink.Messages.Log_Request_End.Content;
+      C : constant MAVLink.Messages.Log_Request_End.Content :=
+        (Target_System => 157, Target_Component => 38);
+      Expected : constant Byte_Array (1 .. 14) :=
+        [16#FD#, 16#02#, 16#00#, 16#00#, 16#1E#, 16#01#, 16#01#, 16#7A#, 16#00#, 16#00#, 16#9D#, 16#26#, 16#84#, 16#32#];
+   begin
+      Encode
+        ((Sequence => 30, System => 1, Component => 1, Id => MAVLink.Messages.Log_Request_End.Id,
+          Compat_Flags => 0),
+         MAVLink.Messages.Log_Request_End.Pack (C), Frame, Last);
+      Check (Frame (1 .. Last) = Expected, "LOG_REQUEST_END encodes as pymavlink");
+      Check (Feed (Expected) = Message_Ready, "LOG_REQUEST_END parses");
+      Check (MAVLink.Messages.Log_Request_End.Unpack (Received (P)) = C, "LOG_REQUEST_END unpacks");
+   end;
+
+   Ada.Text_IO.Put_Line ("31 generated messages match pymavlink");
 end Test_Messages;

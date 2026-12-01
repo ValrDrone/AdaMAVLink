@@ -27,6 +27,12 @@ Generated from `definitions/adamavlink.xml` by
 | COMMAND_LONG | 76 | `MAVLink.Messages.Command_Long` | 33 | 152 |
 | COMMAND_ACK | 77 | `MAVLink.Messages.Command_Ack` | 10 | 143 |
 | FILE_TRANSFER_PROTOCOL | 110 | `MAVLink.Messages.File_Transfer_Protocol` | 254 | 84 |
+| LOG_REQUEST_LIST | 117 | `MAVLink.Messages.Log_Request_List` | 6 | 128 |
+| LOG_ENTRY | 118 | `MAVLink.Messages.Log_Entry` | 14 | 56 |
+| LOG_REQUEST_DATA | 119 | `MAVLink.Messages.Log_Request_Data` | 12 | 116 |
+| LOG_DATA | 120 | `MAVLink.Messages.Log_Data` | 97 | 134 |
+| LOG_ERASE | 121 | `MAVLink.Messages.Log_Erase` | 2 | 237 |
+| LOG_REQUEST_END | 122 | `MAVLink.Messages.Log_Request_End` | 2 | 203 |
 | AUTOPILOT_VERSION | 148 | `MAVLink.Messages.Autopilot_Version` | 78 | 178 |
 | HOME_POSITION | 242 | `MAVLink.Messages.Home_Position` | 60 | 104 |
 | STATUSTEXT | 253 | `MAVLink.Messages.Statustext` | 54 | 83 |
