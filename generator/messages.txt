@@ -42,3 +42,11 @@ PARAM_SET
 # (answers MAV_CMD_REQUEST_MESSAGE), and the file transfer that reads them
 COMPONENT_METADATA
 FILE_TRANSFER_PROTOCOL
+
+# Log download: the flight logs on the vehicle's SD card
+LOG_REQUEST_LIST
+LOG_ENTRY
+LOG_REQUEST_DATA
+LOG_DATA
+LOG_ERASE
+LOG_REQUEST_END
