@@ -26,6 +26,7 @@ Generated from `definitions/adamavlink.xml` by
 | COMMAND_INT | 75 | `MAVLink.Messages.Command_Int` | 35 | 158 |
 | COMMAND_LONG | 76 | `MAVLink.Messages.Command_Long` | 33 | 152 |
 | COMMAND_ACK | 77 | `MAVLink.Messages.Command_Ack` | 10 | 143 |
+| RADIO_STATUS | 109 | `MAVLink.Messages.Radio_Status` | 9 | 185 |
 | FILE_TRANSFER_PROTOCOL | 110 | `MAVLink.Messages.File_Transfer_Protocol` | 254 | 84 |
 | LOG_REQUEST_LIST | 117 | `MAVLink.Messages.Log_Request_List` | 6 | 128 |
 | LOG_ENTRY | 118 | `MAVLink.Messages.Log_Entry` | 14 | 56 |

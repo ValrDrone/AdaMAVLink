@@ -31,6 +31,7 @@ package MAVLink.Dialect is
          when 75 => (Known => True, CRC_Extra => 158, Max_Length => 35),  --  COMMAND_INT
          when 76 => (Known => True, CRC_Extra => 152, Max_Length => 33),  --  COMMAND_LONG
          when 77 => (Known => True, CRC_Extra => 143, Max_Length => 10),  --  COMMAND_ACK
+         when 109 => (Known => True, CRC_Extra => 185, Max_Length => 9),  --  RADIO_STATUS
          when 110 => (Known => True, CRC_Extra => 84, Max_Length => 254),  --  FILE_TRANSFER_PROTOCOL
          when 117 => (Known => True, CRC_Extra => 128, Max_Length => 6),  --  LOG_REQUEST_LIST
          when 118 => (Known => True, CRC_Extra => 56, Max_Length => 14),  --  LOG_ENTRY

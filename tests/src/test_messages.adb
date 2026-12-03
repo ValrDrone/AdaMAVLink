@@ -11,6 +11,7 @@ with MAVLink.Messages.Gps_Raw_Int;
 with MAVLink.Messages.Attitude;
 with MAVLink.Messages.Global_Position_Int;
 with MAVLink.Messages.Statustext;
+with MAVLink.Messages.Radio_Status;
 with MAVLink.Messages.Command_Long;
 with MAVLink.Messages.Command_Int;
 with MAVLink.Messages.Command_Ack;
@@ -163,16 +164,33 @@ begin
       Check (MAVLink.Messages.Statustext.Unpack (Received (P)) = C, "STATUSTEXT unpacks");
    end;
 
+   --  RADIO_STATUS
+   declare
+      use type MAVLink.Messages.Radio_Status.Content;
+      C : constant MAVLink.Messages.Radio_Status.Content :=
+        (Rssi => 35, Remrssi => 233, Txbuf => 31, Noise => 238, Remnoise => 9, Rxerrors => 23818, Fixed => 547);
+      Expected : constant Byte_Array (1 .. 21) :=
+        [16#FD#, 16#09#, 16#00#, 16#00#, 16#06#, 16#01#, 16#01#, 16#6D#, 16#00#, 16#00#, 16#0A#, 16#5D#, 16#23#, 16#02#, 16#23#, 16#E9#, 16#1F#, 16#EE#, 16#09#, 16#6D#, 16#07#];
+   begin
+      Encode
+        ((Sequence => 6, System => 1, Component => 1, Id => MAVLink.Messages.Radio_Status.Id,
+          Compat_Flags => 0),
+         MAVLink.Messages.Radio_Status.Pack (C), Frame, Last);
+      Check (Frame (1 .. Last) = Expected, "RADIO_STATUS encodes as pymavlink");
+      Check (Feed (Expected) = Message_Ready, "RADIO_STATUS parses");
+      Check (MAVLink.Messages.Radio_Status.Unpack (Received (P)) = C, "RADIO_STATUS unpacks");
+   end;
+
    --  COMMAND_LONG
    declare
       use type MAVLink.Messages.Command_Long.Content;
       C : constant MAVLink.Messages.Command_Long.Content :=
-        (Target_System => 35, Target_Component => 233, Command => 7911, Confirmation => 238, Param1 => 16#C6125163#, Param2 => 16#C619A4D3#, Param3 => 16#C5D0B26F#, Param4 => 16#C6184011#, Param5 => 16#444ACFC6#, Param6 => 16#45E9420B#, Param7 => 16#4547CD0B#);
+        (Target_System => 56, Target_Component => 43, Command => 35618, Confirmation => 4, Param1 => 16#C3CCF498#, Param2 => 16#45A02860#, Param3 => 16#C51018F8#, Param4 => 16#C57AAFF7#, Param5 => 16#442A26BD#, Param6 => 16#45DBAE08#, Param7 => 16#C4E4A9BD#);
       Expected : constant Byte_Array (1 .. 45) :=
-        [16#FD#, 16#21#, 16#00#, 16#00#, 16#06#, 16#01#, 16#01#, 16#4C#, 16#00#, 16#00#, 16#63#, 16#51#, 16#12#, 16#C6#, 16#D3#, 16#A4#, 16#19#, 16#C6#, 16#6F#, 16#B2#, 16#D0#, 16#C5#, 16#11#, 16#40#, 16#18#, 16#C6#, 16#C6#, 16#CF#, 16#4A#, 16#44#, 16#0B#, 16#42#, 16#E9#, 16#45#, 16#0B#, 16#CD#, 16#47#, 16#45#, 16#E7#, 16#1E#, 16#23#, 16#E9#, 16#EE#, 16#16#, 16#DD#];
+        [16#FD#, 16#21#, 16#00#, 16#00#, 16#07#, 16#01#, 16#01#, 16#4C#, 16#00#, 16#00#, 16#98#, 16#F4#, 16#CC#, 16#C3#, 16#60#, 16#28#, 16#A0#, 16#45#, 16#F8#, 16#18#, 16#10#, 16#C5#, 16#F7#, 16#AF#, 16#7A#, 16#C5#, 16#BD#, 16#26#, 16#2A#, 16#44#, 16#08#, 16#AE#, 16#DB#, 16#45#, 16#BD#, 16#A9#, 16#E4#, 16#C4#, 16#22#, 16#8B#, 16#38#, 16#2B#, 16#04#, 16#FB#, 16#20#];
    begin
       Encode
-        ((Sequence => 6, System => 1, Component => 1, Id => MAVLink.Messages.Command_Long.Id,
+        ((Sequence => 7, System => 1, Component => 1, Id => MAVLink.Messages.Command_Long.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Command_Long.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "COMMAND_LONG encodes as pymavlink");
@@ -184,12 +202,12 @@ begin
    declare
       use type MAVLink.Messages.Command_Int.Content;
       C : constant MAVLink.Messages.Command_Int.Content :=
-        (Target_System => 238, Target_Component => 137, Frame => 239, Command => 55804, Current => 129, Autocontinue => 105, Param1 => 16#44936EDC#, Param2 => 16#458BC0C3#, Param3 => 16#C55EC496#, Param4 => 16#C438E7E2#, X => (-1699753113), Y => 1575331970, Z => 16#44437641#);
+        (Target_System => 248, Target_Component => 186, Frame => 84, Command => 21089, Current => 150, Autocontinue => 119, Param1 => 16#C6108791#, Param2 => 16#45E53DB1#, Param3 => 16#C5F9C158#, Param4 => 16#C608AE58#, X => (-451405780), Y => (-230004745), Z => 16#45F62888#);
       Expected : constant Byte_Array (1 .. 47) :=
-        [16#FD#, 16#23#, 16#00#, 16#00#, 16#07#, 16#01#, 16#01#, 16#4B#, 16#00#, 16#00#, 16#DC#, 16#6E#, 16#93#, 16#44#, 16#C3#, 16#C0#, 16#8B#, 16#45#, 16#96#, 16#C4#, 16#5E#, 16#C5#, 16#E2#, 16#E7#, 16#38#, 16#C4#, 16#67#, 16#D3#, 16#AF#, 16#9A#, 16#82#, 16#A8#, 16#E5#, 16#5D#, 16#41#, 16#76#, 16#43#, 16#44#, 16#FC#, 16#D9#, 16#EE#, 16#89#, 16#EF#, 16#81#, 16#69#, 16#3E#, 16#3B#];
+        [16#FD#, 16#23#, 16#00#, 16#00#, 16#08#, 16#01#, 16#01#, 16#4B#, 16#00#, 16#00#, 16#91#, 16#87#, 16#10#, 16#C6#, 16#B1#, 16#3D#, 16#E5#, 16#45#, 16#58#, 16#C1#, 16#F9#, 16#C5#, 16#58#, 16#AE#, 16#08#, 16#C6#, 16#2C#, 16#18#, 16#18#, 16#E5#, 16#F7#, 16#67#, 16#4A#, 16#F2#, 16#88#, 16#28#, 16#F6#, 16#45#, 16#61#, 16#52#, 16#F8#, 16#BA#, 16#54#, 16#96#, 16#77#, 16#AF#, 16#26#];
    begin
       Encode
-        ((Sequence => 7, System => 1, Component => 1, Id => MAVLink.Messages.Command_Int.Id,
+        ((Sequence => 8, System => 1, Component => 1, Id => MAVLink.Messages.Command_Int.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Command_Int.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "COMMAND_INT encodes as pymavlink");
@@ -201,12 +219,12 @@ begin
    declare
       use type MAVLink.Messages.Command_Ack.Content;
       C : constant MAVLink.Messages.Command_Ack.Content :=
-        (Command => 63913, Result => 17, Progress => 95, Result_Param2 => (-451405780), Target_System => 115, Target_Component => 229);
+        (Command => 43299, Result => 85, Progress => 42, Result_Param2 => 1189478222, Target_System => 15, Target_Component => 216);
       Expected : constant Byte_Array (1 .. 22) :=
-        [16#FD#, 16#0A#, 16#00#, 16#00#, 16#08#, 16#01#, 16#01#, 16#4D#, 16#00#, 16#00#, 16#A9#, 16#F9#, 16#11#, 16#5F#, 16#2C#, 16#18#, 16#18#, 16#E5#, 16#73#, 16#E5#, 16#AB#, 16#6B#];
+        [16#FD#, 16#0A#, 16#00#, 16#00#, 16#09#, 16#01#, 16#01#, 16#4D#, 16#00#, 16#00#, 16#23#, 16#A9#, 16#55#, 16#2A#, 16#4E#, 16#FF#, 16#E5#, 16#46#, 16#0F#, 16#D8#, 16#FF#, 16#F1#];
    begin
       Encode
-        ((Sequence => 8, System => 1, Component => 1, Id => MAVLink.Messages.Command_Ack.Id,
+        ((Sequence => 9, System => 1, Component => 1, Id => MAVLink.Messages.Command_Ack.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Command_Ack.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "COMMAND_ACK encodes as pymavlink");
@@ -218,12 +236,12 @@ begin
    declare
       use type MAVLink.Messages.Mission_Request_List.Content;
       C : constant MAVLink.Messages.Mission_Request_List.Content :=
-        (Target_System => 63, Target_Component => 170, Mission_Type => 85);
+        (Target_System => 159, Target_Component => 226, Mission_Type => 197);
       Expected : constant Byte_Array (1 .. 15) :=
-        [16#FD#, 16#03#, 16#00#, 16#00#, 16#09#, 16#01#, 16#01#, 16#2B#, 16#00#, 16#00#, 16#3F#, 16#AA#, 16#55#, 16#6B#, 16#4F#];
+        [16#FD#, 16#03#, 16#00#, 16#00#, 16#0A#, 16#01#, 16#01#, 16#2B#, 16#00#, 16#00#, 16#9F#, 16#E2#, 16#C5#, 16#D6#, 16#40#];
    begin
       Encode
-        ((Sequence => 9, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Request_List.Id,
+        ((Sequence => 10, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Request_List.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Mission_Request_List.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "MISSION_REQUEST_LIST encodes as pymavlink");
@@ -235,12 +253,12 @@ begin
    declare
       use type MAVLink.Messages.Mission_Count.Content;
       C : constant MAVLink.Messages.Mission_Count.Content :=
-        (Target_System => 42, Target_Component => 199, Count => 3677, Mission_Type => 216);
+        (Target_System => 192, Target_Component => 85, Count => 32302, Mission_Type => 165);
       Expected : constant Byte_Array (1 .. 17) :=
-        [16#FD#, 16#05#, 16#00#, 16#00#, 16#0A#, 16#01#, 16#01#, 16#2C#, 16#00#, 16#00#, 16#5D#, 16#0E#, 16#2A#, 16#C7#, 16#D8#, 16#E1#, 16#38#];
+        [16#FD#, 16#05#, 16#00#, 16#00#, 16#0B#, 16#01#, 16#01#, 16#2C#, 16#00#, 16#00#, 16#2E#, 16#7E#, 16#C0#, 16#55#, 16#A5#, 16#62#, 16#75#];
    begin
       Encode
-        ((Sequence => 10, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Count.Id,
+        ((Sequence => 11, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Count.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Mission_Count.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "MISSION_COUNT encodes as pymavlink");
@@ -252,12 +270,12 @@ begin
    declare
       use type MAVLink.Messages.Mission_Request_Int.Content;
       C : constant MAVLink.Messages.Mission_Request_Int.Content :=
-        (Target_System => 159, Target_Component => 226, Seq => 50305, Mission_Type => 192);
+        (Target_System => 108, Target_Component => 74, Seq => 58854, Mission_Type => 255);
       Expected : constant Byte_Array (1 .. 17) :=
-        [16#FD#, 16#05#, 16#00#, 16#00#, 16#0B#, 16#01#, 16#01#, 16#33#, 16#00#, 16#00#, 16#81#, 16#C4#, 16#9F#, 16#E2#, 16#C0#, 16#BC#, 16#44#];
+        [16#FD#, 16#05#, 16#00#, 16#00#, 16#0C#, 16#01#, 16#01#, 16#33#, 16#00#, 16#00#, 16#E6#, 16#E5#, 16#6C#, 16#4A#, 16#FF#, 16#08#, 16#98#];
    begin
       Encode
-        ((Sequence => 11, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Request_Int.Id,
+        ((Sequence => 12, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Request_Int.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Mission_Request_Int.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "MISSION_REQUEST_INT encodes as pymavlink");
@@ -269,12 +287,12 @@ begin
    declare
       use type MAVLink.Messages.Mission_Item_Int.Content;
       C : constant MAVLink.Messages.Mission_Item_Int.Content :=
-        (Target_System => 85, Target_Component => 127, Seq => 42077, Frame => 108, Command => 18759, Current => 230, Autocontinue => 255, Param1 => 16#45F665B0#, Param2 => 16#453868DD#, Param3 => 16#C53C33A3#, Param4 => 16#C43899C4#, X => 195059954, Y => 593493084, Z => 16#C49F2C71#, Mission_Type => 77);
+        (Target_System => 229, Target_Component => 204, Seq => 42437, Frame => 143, Command => 22901, Current => 72, Autocontinue => 119, Param1 => 16#C60B2A6A#, Param2 => 16#452CBAAE#, Param3 => 16#C4AE0E3E#, Param4 => 16#45B69321#, X => 1214378918, Y => 744081335, Z => 16#45F51C48#, Mission_Type => 213);
       Expected : constant Byte_Array (1 .. 50) :=
-        [16#FD#, 16#26#, 16#00#, 16#00#, 16#0C#, 16#01#, 16#01#, 16#49#, 16#00#, 16#00#, 16#B0#, 16#65#, 16#F6#, 16#45#, 16#DD#, 16#68#, 16#38#, 16#45#, 16#A3#, 16#33#, 16#3C#, 16#C5#, 16#C4#, 16#99#, 16#38#, 16#C4#, 16#F2#, 16#60#, 16#A0#, 16#0B#, 16#5C#, 16#FC#, 16#5F#, 16#23#, 16#71#, 16#2C#, 16#9F#, 16#C4#, 16#5D#, 16#A4#, 16#47#, 16#49#, 16#55#, 16#7F#, 16#6C#, 16#E6#, 16#FF#, 16#4D#, 16#1F#, 16#E2#];
+        [16#FD#, 16#26#, 16#00#, 16#00#, 16#0D#, 16#01#, 16#01#, 16#49#, 16#00#, 16#00#, 16#6A#, 16#2A#, 16#0B#, 16#C6#, 16#AE#, 16#BA#, 16#2C#, 16#45#, 16#3E#, 16#0E#, 16#AE#, 16#C4#, 16#21#, 16#93#, 16#B6#, 16#45#, 16#A6#, 16#F3#, 16#61#, 16#48#, 16#B7#, 16#C7#, 16#59#, 16#2C#, 16#48#, 16#1C#, 16#F5#, 16#45#, 16#C5#, 16#A5#, 16#75#, 16#59#, 16#E5#, 16#CC#, 16#8F#, 16#48#, 16#77#, 16#D5#, 16#AB#, 16#F3#];
    begin
       Encode
-        ((Sequence => 12, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Item_Int.Id,
+        ((Sequence => 13, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Item_Int.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Mission_Item_Int.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "MISSION_ITEM_INT encodes as pymavlink");
@@ -286,12 +304,12 @@ begin
    declare
       use type MAVLink.Messages.Mission_Ack.Content;
       C : constant MAVLink.Messages.Mission_Ack.Content :=
-        (Target_System => 203, Target_Component => 243, Type_Field => 201, Mission_Type => 173);
+        (Target_System => 106, Target_Component => 46, Type_Field => 61, Mission_Type => 80);
       Expected : constant Byte_Array (1 .. 16) :=
-        [16#FD#, 16#04#, 16#00#, 16#00#, 16#0D#, 16#01#, 16#01#, 16#2F#, 16#00#, 16#00#, 16#CB#, 16#F3#, 16#C9#, 16#AD#, 16#EC#, 16#AA#];
+        [16#FD#, 16#04#, 16#00#, 16#00#, 16#0E#, 16#01#, 16#01#, 16#2F#, 16#00#, 16#00#, 16#6A#, 16#2E#, 16#3D#, 16#50#, 16#0D#, 16#E5#];
    begin
       Encode
-        ((Sequence => 13, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Ack.Id,
+        ((Sequence => 14, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Ack.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Mission_Ack.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "MISSION_ACK encodes as pymavlink");
@@ -303,12 +321,12 @@ begin
    declare
       use type MAVLink.Messages.Mission_Current.Content;
       C : constant MAVLink.Messages.Mission_Current.Content :=
-        (Seq => 58470, Total => 65334, Mission_State => 213, Mission_Mode => 106);
+        (Seq => 45936, Total => 2257, Mission_State => 207, Mission_Mode => 143);
       Expected : constant Byte_Array (1 .. 18) :=
-        [16#FD#, 16#06#, 16#00#, 16#00#, 16#0E#, 16#01#, 16#01#, 16#2A#, 16#00#, 16#00#, 16#66#, 16#E4#, 16#36#, 16#FF#, 16#D5#, 16#6A#, 16#83#, 16#A1#];
+        [16#FD#, 16#06#, 16#00#, 16#00#, 16#0F#, 16#01#, 16#01#, 16#2A#, 16#00#, 16#00#, 16#70#, 16#B3#, 16#D1#, 16#08#, 16#CF#, 16#8F#, 16#64#, 16#4F#];
    begin
       Encode
-        ((Sequence => 14, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Current.Id,
+        ((Sequence => 15, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Current.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Mission_Current.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "MISSION_CURRENT encodes as pymavlink");
@@ -320,12 +338,12 @@ begin
    declare
       use type MAVLink.Messages.Mission_Item_Reached.Content;
       C : constant MAVLink.Messages.Mission_Item_Reached.Content :=
-        (Seq => 11677);
+        (Seq => 22713);
       Expected : constant Byte_Array (1 .. 14) :=
-        [16#FD#, 16#02#, 16#00#, 16#00#, 16#0F#, 16#01#, 16#01#, 16#2E#, 16#00#, 16#00#, 16#9D#, 16#2D#, 16#84#, 16#F2#];
+        [16#FD#, 16#02#, 16#00#, 16#00#, 16#10#, 16#01#, 16#01#, 16#2E#, 16#00#, 16#00#, 16#B9#, 16#58#, 16#1E#, 16#75#];
    begin
       Encode
-        ((Sequence => 15, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Item_Reached.Id,
+        ((Sequence => 16, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Item_Reached.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Mission_Item_Reached.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "MISSION_ITEM_REACHED encodes as pymavlink");
@@ -337,12 +355,12 @@ begin
    declare
       use type MAVLink.Messages.Mission_Clear_All.Content;
       C : constant MAVLink.Messages.Mission_Clear_All.Content :=
-        (Target_System => 61, Target_Component => 80, Mission_Type => 180);
+        (Target_System => 162, Target_Component => 44, Mission_Type => 167);
       Expected : constant Byte_Array (1 .. 15) :=
-        [16#FD#, 16#03#, 16#00#, 16#00#, 16#10#, 16#01#, 16#01#, 16#2D#, 16#00#, 16#00#, 16#3D#, 16#50#, 16#B4#, 16#E9#, 16#1F#];
+        [16#FD#, 16#03#, 16#00#, 16#00#, 16#11#, 16#01#, 16#01#, 16#2D#, 16#00#, 16#00#, 16#A2#, 16#2C#, 16#A7#, 16#7A#, 16#F5#];
    begin
       Encode
-        ((Sequence => 16, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Clear_All.Id,
+        ((Sequence => 17, System => 1, Component => 1, Id => MAVLink.Messages.Mission_Clear_All.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Mission_Clear_All.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "MISSION_CLEAR_ALL encodes as pymavlink");
@@ -354,12 +372,12 @@ begin
    declare
       use type MAVLink.Messages.Autopilot_Version.Content;
       C : constant MAVLink.Messages.Autopilot_Version.Content :=
-        (Capabilities => 14912351744369368063, Flight_Sw_Version => 2398466404, Middleware_Sw_Version => 1488470336, Os_Sw_Version => 2707360201, Board_Version => 722805433, Flight_Custom_Version => [167, 212, 5, 11, 243, 129, 109, 56], Middleware_Custom_Version => [63, 129, 70, 47, 241, 157, 107, 7], Os_Custom_Version => [181, 215, 127, 185, 48, 170, 206, 60], Vendor_Id => 27041, Product_Id => 45026, Uid => 2255988993342517940, Uid2 => [22, 141, 193, 82, 167, 192, 228, 126, 32, 73, 176, 153, 26, 172, 47, 8, 46, 70]);
+        (Capabilities => 333450900661188468, Flight_Sw_Version => 175101588, Middleware_Sw_Version => 4075599834, Os_Sw_Version => 2153321455, Board_Version => 1817453042, Flight_Custom_Version => [56, 63, 129, 70, 47, 241, 157, 107], Middleware_Custom_Version => [7, 181, 215, 127, 185, 48, 170, 206], Os_Custom_Version => [60, 106, 176, 102, 32, 22, 141, 193], Vendor_Id => 20858, Product_Id => 42524, Uid => 16426430201485916583, Uid2 => [126, 32, 73, 176, 153, 26, 172, 47, 8, 46, 70, 242, 218, 79, 162, 127, 34, 105]);
       Expected : constant Byte_Array (1 .. 90) :=
-        [16#FD#, 16#4E#, 16#00#, 16#00#, 16#11#, 16#01#, 16#01#, 16#94#, 16#00#, 16#00#, 16#FF#, 16#1B#, 16#D0#, 16#08#, 16#E7#, 16#50#, 16#F3#, 16#CE#, 16#B4#, 16#32#, 16#5F#, 16#65#, 16#09#, 16#E2#, 16#4E#, 16#1F#, 16#64#, 16#B1#, 16#F5#, 16#8E#, 16#40#, 16#41#, 16#B8#, 16#58#, 16#C9#, 16#09#, 16#5F#, 16#A1#, 16#B9#, 16#22#, 16#15#, 16#2B#, 16#A1#, 16#69#, 16#E2#, 16#AF#, 16#A7#, 16#D4#, 16#05#, 16#0B#, 16#F3#, 16#81#, 16#6D#, 16#38#, 16#3F#, 16#81#, 16#46#, 16#2F#, 16#F1#, 16#9D#, 16#6B#, 16#07#, 16#B5#, 16#D7#, 16#7F#, 16#B9#, 16#30#, 16#AA#, 16#CE#, 16#3C#, 16#16#, 16#8D#, 16#C1#, 16#52#, 16#A7#, 16#C0#, 16#E4#, 16#7E#, 16#20#, 16#49#, 16#B0#, 16#99#, 16#1A#, 16#AC#, 16#2F#, 16#08#, 16#2E#, 16#46#, 16#A0#, 16#4D#];
+        [16#FD#, 16#4E#, 16#00#, 16#00#, 16#12#, 16#01#, 16#01#, 16#94#, 16#00#, 16#00#, 16#74#, 16#B7#, 16#F1#, 16#D3#, 16#D3#, 16#A7#, 16#A0#, 16#04#, 16#A7#, 16#F9#, 16#50#, 16#BF#, 16#3C#, 16#67#, 16#F6#, 16#E3#, 16#94#, 16#D6#, 16#6F#, 16#0A#, 16#DA#, 16#B7#, 16#EC#, 16#F2#, 16#EF#, 16#13#, 16#59#, 16#80#, 16#F2#, 16#21#, 16#54#, 16#6C#, 16#7A#, 16#51#, 16#1C#, 16#A6#, 16#38#, 16#3F#, 16#81#, 16#46#, 16#2F#, 16#F1#, 16#9D#, 16#6B#, 16#07#, 16#B5#, 16#D7#, 16#7F#, 16#B9#, 16#30#, 16#AA#, 16#CE#, 16#3C#, 16#6A#, 16#B0#, 16#66#, 16#20#, 16#16#, 16#8D#, 16#C1#, 16#7E#, 16#20#, 16#49#, 16#B0#, 16#99#, 16#1A#, 16#AC#, 16#2F#, 16#08#, 16#2E#, 16#46#, 16#F2#, 16#DA#, 16#4F#, 16#A2#, 16#7F#, 16#22#, 16#69#, 16#9A#, 16#71#];
    begin
       Encode
-        ((Sequence => 17, System => 1, Component => 1, Id => MAVLink.Messages.Autopilot_Version.Id,
+        ((Sequence => 18, System => 1, Component => 1, Id => MAVLink.Messages.Autopilot_Version.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Autopilot_Version.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "AUTOPILOT_VERSION encodes as pymavlink");
@@ -371,12 +389,12 @@ begin
    declare
       use type MAVLink.Messages.Home_Position.Content;
       C : constant MAVLink.Messages.Home_Position.Content :=
-        (Latitude => 1905754071, Longitude => 1506948984, Altitude => (-838032248), X => 16#4523AAB6#, Y => 16#C5E6BFBB#, Z => 16#C5A694B2#, Q => [16#44BE96D8#, 16#45386012#, 16#C516C28F#, 16#45D3E46B#], Approach_X => 16#445F8B15#, Approach_Y => 16#4511C633#, Approach_Z => 16#452A7586#, Time_Usec => 2703744883543195024);
+        (Latitude => (-1144734850), Longitude => 364477400, Altitude => 327429799, X => 16#C55F0E0C#, Y => 16#4540AA7A#, Z => 16#45475C47#, Q => [16#C58939C5#, 16#44194054#, 16#46130EDA#, 16#C5D6F8C5#], Approach_X => 16#C5DCE4C0#, Approach_Y => 16#46179595#, Approach_Z => 16#C607F32C#, Time_Usec => 2696816794044621418);
       Expected : constant Byte_Array (1 .. 72) :=
-        [16#FD#, 16#3C#, 16#00#, 16#00#, 16#12#, 16#01#, 16#01#, 16#F2#, 16#00#, 16#00#, 16#D7#, 16#7F#, 16#97#, 16#71#, 16#78#, 16#37#, 16#D2#, 16#59#, 16#88#, 16#A4#, 16#0C#, 16#CE#, 16#B6#, 16#AA#, 16#23#, 16#45#, 16#BB#, 16#BF#, 16#E6#, 16#C5#, 16#B2#, 16#94#, 16#A6#, 16#C5#, 16#D8#, 16#96#, 16#BE#, 16#44#, 16#12#, 16#60#, 16#38#, 16#45#, 16#8F#, 16#C2#, 16#16#, 16#C5#, 16#6B#, 16#E4#, 16#D3#, 16#45#, 16#15#, 16#8B#, 16#5F#, 16#44#, 16#33#, 16#C6#, 16#11#, 16#45#, 16#86#, 16#75#, 16#2A#, 16#45#, 16#90#, 16#3D#, 16#DF#, 16#82#, 16#A5#, 16#A1#, 16#85#, 16#25#, 16#AC#, 16#BD#];
+        [16#FD#, 16#3C#, 16#00#, 16#00#, 16#13#, 16#01#, 16#01#, 16#F2#, 16#00#, 16#00#, 16#7E#, 16#BB#, 16#C4#, 16#BB#, 16#D8#, 16#7B#, 16#B9#, 16#15#, 16#A7#, 16#2E#, 16#84#, 16#13#, 16#0C#, 16#0E#, 16#5F#, 16#C5#, 16#7A#, 16#AA#, 16#40#, 16#45#, 16#47#, 16#5C#, 16#47#, 16#45#, 16#C5#, 16#39#, 16#89#, 16#C5#, 16#54#, 16#40#, 16#19#, 16#44#, 16#DA#, 16#0E#, 16#13#, 16#46#, 16#C5#, 16#F8#, 16#D6#, 16#C5#, 16#C0#, 16#E4#, 16#DC#, 16#C5#, 16#95#, 16#95#, 16#17#, 16#46#, 16#2C#, 16#F3#, 16#07#, 16#C6#, 16#6A#, 16#62#, 16#56#, 16#F9#, 16#95#, 16#04#, 16#6D#, 16#25#, 16#12#, 16#AB#];
    begin
       Encode
-        ((Sequence => 18, System => 1, Component => 1, Id => MAVLink.Messages.Home_Position.Id,
+        ((Sequence => 19, System => 1, Component => 1, Id => MAVLink.Messages.Home_Position.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Home_Position.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "HOME_POSITION encodes as pymavlink");
@@ -388,12 +406,12 @@ begin
    declare
       use type MAVLink.Messages.Param_Request_List.Content;
       C : constant MAVLink.Messages.Param_Request_List.Content :=
-        (Target_System => 245, Target_Component => 253);
+        (Target_System => 246, Target_Component => 56);
       Expected : constant Byte_Array (1 .. 14) :=
-        [16#FD#, 16#02#, 16#00#, 16#00#, 16#13#, 16#01#, 16#01#, 16#15#, 16#00#, 16#00#, 16#F5#, 16#FD#, 16#D3#, 16#E9#];
+        [16#FD#, 16#02#, 16#00#, 16#00#, 16#14#, 16#01#, 16#01#, 16#15#, 16#00#, 16#00#, 16#F6#, 16#38#, 16#47#, 16#5B#];
    begin
       Encode
-        ((Sequence => 19, System => 1, Component => 1, Id => MAVLink.Messages.Param_Request_List.Id,
+        ((Sequence => 20, System => 1, Component => 1, Id => MAVLink.Messages.Param_Request_List.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Param_Request_List.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "PARAM_REQUEST_LIST encodes as pymavlink");
@@ -405,12 +423,12 @@ begin
    declare
       use type MAVLink.Messages.Param_Request_Read.Content;
       C : constant MAVLink.Messages.Param_Request_Read.Content :=
-        (Target_System => 45, Target_Component => 17, Param_Id => [51, 60, 106, 47, 96, 43, 94, 40, 120, 54, 115, 105, 91, 76, 88, 90], Param_Index => 29491);
+        (Target_System => 199, Target_Component => 206, Param_Id => [106, 47, 96, 43, 94, 40, 120, 54, 115, 105, 91, 76, 88, 90, 124, 43], Param_Index => (-1336));
       Expected : constant Byte_Array (1 .. 32) :=
-        [16#FD#, 16#14#, 16#00#, 16#00#, 16#14#, 16#01#, 16#01#, 16#14#, 16#00#, 16#00#, 16#33#, 16#73#, 16#2D#, 16#11#, 16#33#, 16#3C#, 16#6A#, 16#2F#, 16#60#, 16#2B#, 16#5E#, 16#28#, 16#78#, 16#36#, 16#73#, 16#69#, 16#5B#, 16#4C#, 16#58#, 16#5A#, 16#A6#, 16#4D#];
+        [16#FD#, 16#14#, 16#00#, 16#00#, 16#15#, 16#01#, 16#01#, 16#14#, 16#00#, 16#00#, 16#C8#, 16#FA#, 16#C7#, 16#CE#, 16#6A#, 16#2F#, 16#60#, 16#2B#, 16#5E#, 16#28#, 16#78#, 16#36#, 16#73#, 16#69#, 16#5B#, 16#4C#, 16#58#, 16#5A#, 16#7C#, 16#2B#, 16#47#, 16#2B#];
    begin
       Encode
-        ((Sequence => 20, System => 1, Component => 1, Id => MAVLink.Messages.Param_Request_Read.Id,
+        ((Sequence => 21, System => 1, Component => 1, Id => MAVLink.Messages.Param_Request_Read.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Param_Request_Read.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "PARAM_REQUEST_READ encodes as pymavlink");
@@ -422,12 +440,12 @@ begin
    declare
       use type MAVLink.Messages.Param_Value.Content;
       C : constant MAVLink.Messages.Param_Value.Content :=
-        (Param_Id => [124, 43, 94, 109, 76, 41, 71, 37, 98, 58, 39, 83, 104, 111, 112, 122], Param_Value => 16#4507A7E7#, Param_Type => 126, Param_Count => 20639, Param_Index => 40674);
+        (Param_Id => [109, 76, 41, 71, 37, 98, 58, 39, 83, 104, 111, 112, 122, 110, 95, 73], Param_Value => 16#4516C795#, Param_Type => 225, Param_Count => 40961, Param_Index => 21068);
       Expected : constant Byte_Array (1 .. 37) :=
-        [16#FD#, 16#19#, 16#00#, 16#00#, 16#15#, 16#01#, 16#01#, 16#16#, 16#00#, 16#00#, 16#E7#, 16#A7#, 16#07#, 16#45#, 16#9F#, 16#50#, 16#E2#, 16#9E#, 16#7C#, 16#2B#, 16#5E#, 16#6D#, 16#4C#, 16#29#, 16#47#, 16#25#, 16#62#, 16#3A#, 16#27#, 16#53#, 16#68#, 16#6F#, 16#70#, 16#7A#, 16#7E#, 16#3D#, 16#58#];
+        [16#FD#, 16#19#, 16#00#, 16#00#, 16#16#, 16#01#, 16#01#, 16#16#, 16#00#, 16#00#, 16#95#, 16#C7#, 16#16#, 16#45#, 16#01#, 16#A0#, 16#4C#, 16#52#, 16#6D#, 16#4C#, 16#29#, 16#47#, 16#25#, 16#62#, 16#3A#, 16#27#, 16#53#, 16#68#, 16#6F#, 16#70#, 16#7A#, 16#6E#, 16#5F#, 16#49#, 16#E1#, 16#8D#, 16#8D#];
    begin
       Encode
-        ((Sequence => 21, System => 1, Component => 1, Id => MAVLink.Messages.Param_Value.Id,
+        ((Sequence => 22, System => 1, Component => 1, Id => MAVLink.Messages.Param_Value.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Param_Value.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "PARAM_VALUE encodes as pymavlink");
@@ -439,12 +457,12 @@ begin
    declare
       use type MAVLink.Messages.Param_Set.Content;
       C : constant MAVLink.Messages.Param_Set.Content :=
-        (Target_System => 144, Target_Component => 225, Param_Id => [113, 74, 119, 35, 86, 90, 90, 66, 59, 51, 46, 80, 62, 103, 126, 36], Param_Value => 16#45966092#, Param_Type => 25);
+        (Target_System => 174, Target_Component => 5, Param_Id => [86, 90, 90, 66, 59, 51, 46, 80, 62, 103, 126, 36, 45, 114, 90, 75], Param_Value => 16#440BB5AC#, Param_Type => 98);
       Expected : constant Byte_Array (1 .. 35) :=
-        [16#FD#, 16#17#, 16#00#, 16#00#, 16#16#, 16#01#, 16#01#, 16#17#, 16#00#, 16#00#, 16#92#, 16#60#, 16#96#, 16#45#, 16#90#, 16#E1#, 16#71#, 16#4A#, 16#77#, 16#23#, 16#56#, 16#5A#, 16#5A#, 16#42#, 16#3B#, 16#33#, 16#2E#, 16#50#, 16#3E#, 16#67#, 16#7E#, 16#24#, 16#19#, 16#62#, 16#23#];
+        [16#FD#, 16#17#, 16#00#, 16#00#, 16#17#, 16#01#, 16#01#, 16#17#, 16#00#, 16#00#, 16#AC#, 16#B5#, 16#0B#, 16#44#, 16#AE#, 16#05#, 16#56#, 16#5A#, 16#5A#, 16#42#, 16#3B#, 16#33#, 16#2E#, 16#50#, 16#3E#, 16#67#, 16#7E#, 16#24#, 16#2D#, 16#72#, 16#5A#, 16#4B#, 16#62#, 16#54#, 16#91#];
    begin
       Encode
-        ((Sequence => 22, System => 1, Component => 1, Id => MAVLink.Messages.Param_Set.Id,
+        ((Sequence => 23, System => 1, Component => 1, Id => MAVLink.Messages.Param_Set.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Param_Set.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "PARAM_SET encodes as pymavlink");
@@ -456,12 +474,12 @@ begin
    declare
       use type MAVLink.Messages.Component_Metadata.Content;
       C : constant MAVLink.Messages.Component_Metadata.Content :=
-        (Time_Boot_Ms => 3155945159, File_Crc => 4135072026, Uri => [114, 90, 75, 100, 95, 81, 35, 37, 71, 109, 53, 106, 67, 58, 122, 49, 70, 117, 50, 107, 53, 37, 97, 107, 83, 94, 95, 55, 123, 102, 115, 95, 44, 122, 122, 68, 122, 37, 66, 46, 91, 86, 96, 39, 76, 117, 67, 115, 94, 92, 123, 80, 76, 105, 37, 123, 67, 80, 97, 121, 89, 108, 78, 68, 86, 75, 76, 82, 60, 73, 41, 63, 68, 34, 54, 112, 85, 73, 86, 73, 121, 123, 66, 114, 121, 88, 84, 45, 73, 87, 63, 107, 72, 83, 67, 118, 75, 120, 50, 73]);
+        (Time_Boot_Ms => 3883225634, File_Crc => 4216697806, Uri => [35, 37, 71, 109, 53, 106, 67, 58, 122, 49, 70, 117, 50, 107, 53, 37, 97, 107, 83, 94, 95, 55, 123, 102, 115, 95, 44, 122, 122, 68, 122, 37, 66, 46, 91, 86, 96, 39, 76, 117, 67, 115, 94, 92, 123, 80, 76, 105, 37, 123, 67, 80, 97, 121, 89, 108, 78, 68, 86, 75, 76, 82, 60, 73, 41, 63, 68, 34, 54, 112, 85, 73, 86, 73, 121, 123, 66, 114, 121, 88, 84, 45, 73, 87, 63, 107, 72, 83, 67, 118, 75, 120, 50, 73, 64, 121, 99, 84, 113, 70]);
       Expected : constant Byte_Array (1 .. 120) :=
-        [16#FD#, 16#6C#, 16#00#, 16#00#, 16#17#, 16#01#, 16#01#, 16#8D#, 16#01#, 16#00#, 16#C7#, 16#E6#, 16#1B#, 16#BC#, 16#1A#, 16#31#, 16#78#, 16#F6#, 16#72#, 16#5A#, 16#4B#, 16#64#, 16#5F#, 16#51#, 16#23#, 16#25#, 16#47#, 16#6D#, 16#35#, 16#6A#, 16#43#, 16#3A#, 16#7A#, 16#31#, 16#46#, 16#75#, 16#32#, 16#6B#, 16#35#, 16#25#, 16#61#, 16#6B#, 16#53#, 16#5E#, 16#5F#, 16#37#, 16#7B#, 16#66#, 16#73#, 16#5F#, 16#2C#, 16#7A#, 16#7A#, 16#44#, 16#7A#, 16#25#, 16#42#, 16#2E#, 16#5B#, 16#56#, 16#60#, 16#27#, 16#4C#, 16#75#, 16#43#, 16#73#, 16#5E#, 16#5C#, 16#7B#, 16#50#, 16#4C#, 16#69#, 16#25#, 16#7B#, 16#43#, 16#50#, 16#61#, 16#79#, 16#59#, 16#6C#, 16#4E#, 16#44#, 16#56#, 16#4B#, 16#4C#, 16#52#, 16#3C#, 16#49#, 16#29#, 16#3F#, 16#44#, 16#22#, 16#36#, 16#70#, 16#55#, 16#49#, 16#56#, 16#49#, 16#79#, 16#7B#, 16#42#, 16#72#, 16#79#, 16#58#, 16#54#, 16#2D#, 16#49#, 16#57#, 16#3F#, 16#6B#, 16#48#, 16#53#, 16#43#, 16#76#, 16#4B#, 16#78#, 16#32#, 16#49#, 16#39#, 16#D9#];
+        [16#FD#, 16#6C#, 16#00#, 16#00#, 16#18#, 16#01#, 16#01#, 16#8D#, 16#01#, 16#00#, 16#22#, 16#52#, 16#75#, 16#E7#, 16#CE#, 16#B3#, 16#55#, 16#FB#, 16#23#, 16#25#, 16#47#, 16#6D#, 16#35#, 16#6A#, 16#43#, 16#3A#, 16#7A#, 16#31#, 16#46#, 16#75#, 16#32#, 16#6B#, 16#35#, 16#25#, 16#61#, 16#6B#, 16#53#, 16#5E#, 16#5F#, 16#37#, 16#7B#, 16#66#, 16#73#, 16#5F#, 16#2C#, 16#7A#, 16#7A#, 16#44#, 16#7A#, 16#25#, 16#42#, 16#2E#, 16#5B#, 16#56#, 16#60#, 16#27#, 16#4C#, 16#75#, 16#43#, 16#73#, 16#5E#, 16#5C#, 16#7B#, 16#50#, 16#4C#, 16#69#, 16#25#, 16#7B#, 16#43#, 16#50#, 16#61#, 16#79#, 16#59#, 16#6C#, 16#4E#, 16#44#, 16#56#, 16#4B#, 16#4C#, 16#52#, 16#3C#, 16#49#, 16#29#, 16#3F#, 16#44#, 16#22#, 16#36#, 16#70#, 16#55#, 16#49#, 16#56#, 16#49#, 16#79#, 16#7B#, 16#42#, 16#72#, 16#79#, 16#58#, 16#54#, 16#2D#, 16#49#, 16#57#, 16#3F#, 16#6B#, 16#48#, 16#53#, 16#43#, 16#76#, 16#4B#, 16#78#, 16#32#, 16#49#, 16#40#, 16#79#, 16#63#, 16#54#, 16#71#, 16#46#, 16#8A#, 16#ED#];
    begin
       Encode
-        ((Sequence => 23, System => 1, Component => 1, Id => MAVLink.Messages.Component_Metadata.Id,
+        ((Sequence => 24, System => 1, Component => 1, Id => MAVLink.Messages.Component_Metadata.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Component_Metadata.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "COMPONENT_METADATA encodes as pymavlink");
@@ -473,12 +491,12 @@ begin
    declare
       use type MAVLink.Messages.File_Transfer_Protocol.Content;
       C : constant MAVLink.Messages.File_Transfer_Protocol.Content :=
-        (Target_Network => 241, Target_System => 196, Target_Component => 63, Payload => [177, 133, 212, 103, 245, 161, 75, 66, 238, 172, 64, 11, 59, 162, 64, 37, 21, 148, 22, 113, 185, 115, 78, 69, 35, 84, 110, 97, 81, 104, 108, 43, 11, 183, 208, 150, 62, 107, 46, 195, 46, 204, 137, 63, 145, 177, 97, 25, 5, 148, 27, 58, 75, 54, 251, 221, 93, 86, 215, 3, 8, 183, 3, 38, 170, 157, 207, 28, 192, 72, 164, 30, 233, 147, 120, 46, 215, 120, 201, 51, 177, 41, 153, 170, 98, 57, 9, 168, 51, 5, 60, 133, 63, 251, 41, 233, 129, 164, 179, 209, 41, 235, 82, 105, 13, 150, 166, 195, 42, 54, 172, 170, 24, 6, 213, 134, 130, 26, 224, 31, 221, 124, 242, 242, 134, 34, 251, 236, 17, 127, 66, 241, 248, 13, 45, 206, 166, 170, 134, 55, 207, 59, 96, 144, 99, 120, 61, 7, 44, 74, 141, 153, 253, 124, 157, 220, 60, 85, 13, 210, 174, 157, 47, 87, 116, 40, 74, 109, 42, 226, 154, 54, 244, 52, 67, 109, 13, 180, 161, 46, 171, 55, 95, 35, 85, 197, 224, 210, 180, 161, 93, 201, 170, 84, 158, 43, 220, 193, 111, 224, 172, 71, 200, 147, 194, 193, 2, 61, 209, 25, 223, 68, 182, 47, 106, 207, 44, 145, 220, 190, 224, 221, 192, 218, 58, 41, 28, 32, 206, 72, 62, 4, 26, 183, 151, 242, 129, 115, 140, 206, 79, 179, 35, 94, 226, 186, 208, 111, 7, 242, 1]);
+        (Target_Network => 66, Target_System => 238, Target_Component => 172, Payload => [64, 11, 59, 162, 64, 37, 21, 148, 22, 113, 185, 115, 78, 69, 35, 84, 110, 97, 81, 104, 108, 43, 11, 183, 208, 150, 62, 107, 46, 195, 46, 204, 137, 63, 145, 177, 97, 25, 5, 148, 27, 58, 75, 54, 251, 221, 93, 86, 215, 3, 8, 183, 3, 38, 170, 157, 207, 28, 192, 72, 164, 30, 233, 147, 120, 46, 215, 120, 201, 51, 177, 41, 153, 170, 98, 57, 9, 168, 51, 5, 60, 133, 63, 251, 41, 233, 129, 164, 179, 209, 41, 235, 82, 105, 13, 150, 166, 195, 42, 54, 172, 170, 24, 6, 213, 134, 130, 26, 224, 31, 221, 124, 242, 242, 134, 34, 251, 236, 17, 127, 66, 241, 248, 13, 45, 206, 166, 170, 134, 55, 207, 59, 96, 144, 99, 120, 61, 7, 44, 74, 141, 153, 253, 124, 157, 220, 60, 85, 13, 210, 174, 157, 47, 87, 116, 40, 74, 109, 42, 226, 154, 54, 244, 52, 67, 109, 13, 180, 161, 46, 171, 55, 95, 35, 85, 197, 224, 210, 180, 161, 93, 201, 170, 84, 158, 43, 220, 193, 111, 224, 172, 71, 200, 147, 194, 193, 2, 61, 209, 25, 223, 68, 182, 47, 106, 207, 44, 145, 220, 190, 224, 221, 192, 218, 58, 41, 28, 32, 206, 72, 62, 4, 26, 183, 151, 242, 129, 115, 140, 206, 79, 179, 35, 94, 226, 186, 208, 111, 7, 242, 1, 219, 87, 122, 76, 244, 215, 204, 224, 60, 16]);
       Expected : constant Byte_Array (1 .. 266) :=
-        [16#FD#, 16#FE#, 16#00#, 16#00#, 16#18#, 16#01#, 16#01#, 16#6E#, 16#00#, 16#00#, 16#F1#, 16#C4#, 16#3F#, 16#B1#, 16#85#, 16#D4#, 16#67#, 16#F5#, 16#A1#, 16#4B#, 16#42#, 16#EE#, 16#AC#, 16#40#, 16#0B#, 16#3B#, 16#A2#, 16#40#, 16#25#, 16#15#, 16#94#, 16#16#, 16#71#, 16#B9#, 16#73#, 16#4E#, 16#45#, 16#23#, 16#54#, 16#6E#, 16#61#, 16#51#, 16#68#, 16#6C#, 16#2B#, 16#0B#, 16#B7#, 16#D0#, 16#96#, 16#3E#, 16#6B#, 16#2E#, 16#C3#, 16#2E#, 16#CC#, 16#89#, 16#3F#, 16#91#, 16#B1#, 16#61#, 16#19#, 16#05#, 16#94#, 16#1B#, 16#3A#, 16#4B#, 16#36#, 16#FB#, 16#DD#, 16#5D#, 16#56#, 16#D7#, 16#03#, 16#08#, 16#B7#, 16#03#, 16#26#, 16#AA#, 16#9D#, 16#CF#, 16#1C#, 16#C0#, 16#48#, 16#A4#, 16#1E#, 16#E9#, 16#93#, 16#78#, 16#2E#, 16#D7#, 16#78#, 16#C9#, 16#33#, 16#B1#, 16#29#, 16#99#, 16#AA#, 16#62#, 16#39#, 16#09#, 16#A8#, 16#33#, 16#05#, 16#3C#, 16#85#, 16#3F#, 16#FB#, 16#29#, 16#E9#, 16#81#, 16#A4#, 16#B3#, 16#D1#, 16#29#, 16#EB#, 16#52#, 16#69#, 16#0D#, 16#96#, 16#A6#, 16#C3#, 16#2A#, 16#36#, 16#AC#, 16#AA#, 16#18#, 16#06#, 16#D5#, 16#86#, 16#82#, 16#1A#, 16#E0#, 16#1F#, 16#DD#, 16#7C#, 16#F2#, 16#F2#, 16#86#, 16#22#, 16#FB#, 16#EC#, 16#11#, 16#7F#, 16#42#, 16#F1#, 16#F8#, 16#0D#, 16#2D#, 16#CE#, 16#A6#, 16#AA#, 16#86#, 16#37#, 16#CF#, 16#3B#, 16#60#, 16#90#, 16#63#, 16#78#, 16#3D#, 16#07#, 16#2C#, 16#4A#, 16#8D#, 16#99#, 16#FD#, 16#7C#, 16#9D#, 16#DC#, 16#3C#, 16#55#, 16#0D#, 16#D2#, 16#AE#, 16#9D#, 16#2F#, 16#57#, 16#74#, 16#28#, 16#4A#, 16#6D#, 16#2A#, 16#E2#, 16#9A#, 16#36#, 16#F4#, 16#34#, 16#43#, 16#6D#, 16#0D#, 16#B4#, 16#A1#, 16#2E#, 16#AB#, 16#37#, 16#5F#, 16#23#, 16#55#, 16#C5#, 16#E0#, 16#D2#, 16#B4#, 16#A1#, 16#5D#, 16#C9#, 16#AA#, 16#54#, 16#9E#, 16#2B#, 16#DC#, 16#C1#, 16#6F#, 16#E0#, 16#AC#, 16#47#, 16#C8#, 16#93#, 16#C2#, 16#C1#, 16#02#, 16#3D#, 16#D1#, 16#19#, 16#DF#, 16#44#, 16#B6#, 16#2F#, 16#6A#, 16#CF#, 16#2C#, 16#91#, 16#DC#, 16#BE#, 16#E0#, 16#DD#, 16#C0#, 16#DA#, 16#3A#, 16#29#, 16#1C#, 16#20#, 16#CE#, 16#48#, 16#3E#, 16#04#, 16#1A#, 16#B7#, 16#97#, 16#F2#, 16#81#, 16#73#, 16#8C#, 16#CE#, 16#4F#, 16#B3#, 16#23#, 16#5E#, 16#E2#, 16#BA#, 16#D0#, 16#6F#, 16#07#, 16#F2#, 16#01#, 16#8B#, 16#8A#];
+        [16#FD#, 16#FE#, 16#00#, 16#00#, 16#19#, 16#01#, 16#01#, 16#6E#, 16#00#, 16#00#, 16#42#, 16#EE#, 16#AC#, 16#40#, 16#0B#, 16#3B#, 16#A2#, 16#40#, 16#25#, 16#15#, 16#94#, 16#16#, 16#71#, 16#B9#, 16#73#, 16#4E#, 16#45#, 16#23#, 16#54#, 16#6E#, 16#61#, 16#51#, 16#68#, 16#6C#, 16#2B#, 16#0B#, 16#B7#, 16#D0#, 16#96#, 16#3E#, 16#6B#, 16#2E#, 16#C3#, 16#2E#, 16#CC#, 16#89#, 16#3F#, 16#91#, 16#B1#, 16#61#, 16#19#, 16#05#, 16#94#, 16#1B#, 16#3A#, 16#4B#, 16#36#, 16#FB#, 16#DD#, 16#5D#, 16#56#, 16#D7#, 16#03#, 16#08#, 16#B7#, 16#03#, 16#26#, 16#AA#, 16#9D#, 16#CF#, 16#1C#, 16#C0#, 16#48#, 16#A4#, 16#1E#, 16#E9#, 16#93#, 16#78#, 16#2E#, 16#D7#, 16#78#, 16#C9#, 16#33#, 16#B1#, 16#29#, 16#99#, 16#AA#, 16#62#, 16#39#, 16#09#, 16#A8#, 16#33#, 16#05#, 16#3C#, 16#85#, 16#3F#, 16#FB#, 16#29#, 16#E9#, 16#81#, 16#A4#, 16#B3#, 16#D1#, 16#29#, 16#EB#, 16#52#, 16#69#, 16#0D#, 16#96#, 16#A6#, 16#C3#, 16#2A#, 16#36#, 16#AC#, 16#AA#, 16#18#, 16#06#, 16#D5#, 16#86#, 16#82#, 16#1A#, 16#E0#, 16#1F#, 16#DD#, 16#7C#, 16#F2#, 16#F2#, 16#86#, 16#22#, 16#FB#, 16#EC#, 16#11#, 16#7F#, 16#42#, 16#F1#, 16#F8#, 16#0D#, 16#2D#, 16#CE#, 16#A6#, 16#AA#, 16#86#, 16#37#, 16#CF#, 16#3B#, 16#60#, 16#90#, 16#63#, 16#78#, 16#3D#, 16#07#, 16#2C#, 16#4A#, 16#8D#, 16#99#, 16#FD#, 16#7C#, 16#9D#, 16#DC#, 16#3C#, 16#55#, 16#0D#, 16#D2#, 16#AE#, 16#9D#, 16#2F#, 16#57#, 16#74#, 16#28#, 16#4A#, 16#6D#, 16#2A#, 16#E2#, 16#9A#, 16#36#, 16#F4#, 16#34#, 16#43#, 16#6D#, 16#0D#, 16#B4#, 16#A1#, 16#2E#, 16#AB#, 16#37#, 16#5F#, 16#23#, 16#55#, 16#C5#, 16#E0#, 16#D2#, 16#B4#, 16#A1#, 16#5D#, 16#C9#, 16#AA#, 16#54#, 16#9E#, 16#2B#, 16#DC#, 16#C1#, 16#6F#, 16#E0#, 16#AC#, 16#47#, 16#C8#, 16#93#, 16#C2#, 16#C1#, 16#02#, 16#3D#, 16#D1#, 16#19#, 16#DF#, 16#44#, 16#B6#, 16#2F#, 16#6A#, 16#CF#, 16#2C#, 16#91#, 16#DC#, 16#BE#, 16#E0#, 16#DD#, 16#C0#, 16#DA#, 16#3A#, 16#29#, 16#1C#, 16#20#, 16#CE#, 16#48#, 16#3E#, 16#04#, 16#1A#, 16#B7#, 16#97#, 16#F2#, 16#81#, 16#73#, 16#8C#, 16#CE#, 16#4F#, 16#B3#, 16#23#, 16#5E#, 16#E2#, 16#BA#, 16#D0#, 16#6F#, 16#07#, 16#F2#, 16#01#, 16#DB#, 16#57#, 16#7A#, 16#4C#, 16#F4#, 16#D7#, 16#CC#, 16#E0#, 16#3C#, 16#10#, 16#B1#, 16#75#];
    begin
       Encode
-        ((Sequence => 24, System => 1, Component => 1, Id => MAVLink.Messages.File_Transfer_Protocol.Id,
+        ((Sequence => 25, System => 1, Component => 1, Id => MAVLink.Messages.File_Transfer_Protocol.Id,
           Compat_Flags => 0),
          MAVLink.Messages.File_Transfer_Protocol.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "FILE_TRANSFER_PROTOCOL encodes as pymavlink");
@@ -490,12 +508,12 @@ begin
    declare
       use type MAVLink.Messages.Log_Request_List.Content;
       C : constant MAVLink.Messages.Log_Request_List.Content :=
-        (Target_System => 219, Target_Component => 87, Start => 31024, End_Field => 19337);
+        (Target_System => 99, Target_Component => 26, Start => 62828, End_Field => 24832);
       Expected : constant Byte_Array (1 .. 18) :=
-        [16#FD#, 16#06#, 16#00#, 16#00#, 16#19#, 16#01#, 16#01#, 16#75#, 16#00#, 16#00#, 16#30#, 16#79#, 16#89#, 16#4B#, 16#DB#, 16#57#, 16#06#, 16#FA#];
+        [16#FD#, 16#06#, 16#00#, 16#00#, 16#1A#, 16#01#, 16#01#, 16#75#, 16#00#, 16#00#, 16#6C#, 16#F5#, 16#00#, 16#61#, 16#63#, 16#1A#, 16#A0#, 16#31#];
    begin
       Encode
-        ((Sequence => 25, System => 1, Component => 1, Id => MAVLink.Messages.Log_Request_List.Id,
+        ((Sequence => 26, System => 1, Component => 1, Id => MAVLink.Messages.Log_Request_List.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Log_Request_List.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "LOG_REQUEST_LIST encodes as pymavlink");
@@ -507,12 +525,12 @@ begin
    declare
       use type MAVLink.Messages.Log_Entry.Content;
       C : constant MAVLink.Messages.Log_Entry.Content :=
-        (Id => 62381, Num_Logs => 54822, Last_Log_Num => 52052, Time_Utc => 3751041486, Size => 996354972);
+        (Id => 55553, Num_Logs => 61624, Last_Log_Num => 48154, Time_Utc => 2588444711, Size => 2534619244);
       Expected : constant Byte_Array (1 .. 26) :=
-        [16#FD#, 16#0E#, 16#00#, 16#00#, 16#1A#, 16#01#, 16#01#, 16#76#, 16#00#, 16#00#, 16#CE#, 16#59#, 16#94#, 16#DF#, 16#9C#, 16#2B#, 16#63#, 16#3B#, 16#AD#, 16#F3#, 16#26#, 16#D6#, 16#54#, 16#CB#, 16#27#, 16#62#];
+        [16#FD#, 16#0E#, 16#00#, 16#00#, 16#1B#, 16#01#, 16#01#, 16#76#, 16#00#, 16#00#, 16#27#, 16#88#, 16#48#, 16#9A#, 16#6C#, 16#38#, 16#13#, 16#97#, 16#01#, 16#D9#, 16#B8#, 16#F0#, 16#1A#, 16#BC#, 16#C6#, 16#D1#];
    begin
       Encode
-        ((Sequence => 26, System => 1, Component => 1, Id => MAVLink.Messages.Log_Entry.Id,
+        ((Sequence => 27, System => 1, Component => 1, Id => MAVLink.Messages.Log_Entry.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Log_Entry.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "LOG_ENTRY encodes as pymavlink");
@@ -524,12 +542,12 @@ begin
    declare
       use type MAVLink.Messages.Log_Request_Data.Content;
       C : constant MAVLink.Messages.Log_Request_Data.Content :=
-        (Target_System => 16, Target_Component => 99, Id => 6527, Ofs => 4117439936, Count => 1627327327);
+        (Target_System => 234, Target_Component => 54, Id => 49363, Ofs => 1454945629, Count => 1928529155);
       Expected : constant Byte_Array (1 .. 24) :=
-        [16#FD#, 16#0C#, 16#00#, 16#00#, 16#1B#, 16#01#, 16#01#, 16#77#, 16#00#, 16#00#, 16#C0#, 16#25#, 16#6B#, 16#F5#, 16#5F#, 16#0B#, 16#FF#, 16#60#, 16#7F#, 16#19#, 16#10#, 16#63#, 16#BB#, 16#4E#];
+        [16#FD#, 16#0C#, 16#00#, 16#00#, 16#1C#, 16#01#, 16#01#, 16#77#, 16#00#, 16#00#, 16#5D#, 16#B5#, 16#B8#, 16#56#, 16#03#, 16#05#, 16#F3#, 16#72#, 16#D3#, 16#C0#, 16#EA#, 16#36#, 16#E9#, 16#41#];
    begin
       Encode
-        ((Sequence => 27, System => 1, Component => 1, Id => MAVLink.Messages.Log_Request_Data.Id,
+        ((Sequence => 28, System => 1, Component => 1, Id => MAVLink.Messages.Log_Request_Data.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Log_Request_Data.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "LOG_REQUEST_DATA encodes as pymavlink");
@@ -541,12 +559,12 @@ begin
    declare
       use type MAVLink.Messages.Log_Data.Content;
       C : constant MAVLink.Messages.Log_Data.Content :=
-        (Id => 55553, Ofs => 4038589379, Count => 189, Data => [155, 152, 234, 54, 193, 87, 115, 88, 64, 67, 219, 152, 179, 175, 112, 113, 77, 15, 124, 67, 13, 75, 237, 93, 250, 83, 33, 107, 34, 189, 127, 165, 20, 227, 44, 30, 92, 57, 177, 225, 87, 97, 169, 66, 33, 167, 41, 254, 25, 214, 67, 150, 90, 108, 82, 57, 20, 16, 205, 248, 172, 185, 73, 219, 194, 5, 58, 75, 26, 127, 105, 129, 182, 142, 152, 181, 66, 117, 219, 42, 203, 152, 52, 66, 195, 167, 6, 35, 84, 225]);
+        (Id => 22488, Ofs => 1067305727, Count => 67, Data => [219, 152, 179, 175, 112, 113, 77, 15, 124, 67, 13, 75, 237, 93, 250, 83, 33, 107, 34, 189, 127, 165, 20, 227, 44, 30, 92, 57, 177, 225, 87, 97, 169, 66, 33, 167, 41, 254, 25, 214, 67, 150, 90, 108, 82, 57, 20, 16, 205, 248, 172, 185, 73, 219, 194, 5, 58, 75, 26, 127, 105, 129, 182, 142, 152, 181, 66, 117, 219, 42, 203, 152, 52, 66, 195, 167, 6, 35, 84, 225, 165, 26, 157, 38, 95, 62, 193, 202, 119, 115]);
       Expected : constant Byte_Array (1 .. 109) :=
-        [16#FD#, 16#61#, 16#00#, 16#00#, 16#1C#, 16#01#, 16#01#, 16#78#, 16#00#, 16#00#, 16#C3#, 16#FB#, 16#B7#, 16#F0#, 16#01#, 16#D9#, 16#BD#, 16#9B#, 16#98#, 16#EA#, 16#36#, 16#C1#, 16#57#, 16#73#, 16#58#, 16#40#, 16#43#, 16#DB#, 16#98#, 16#B3#, 16#AF#, 16#70#, 16#71#, 16#4D#, 16#0F#, 16#7C#, 16#43#, 16#0D#, 16#4B#, 16#ED#, 16#5D#, 16#FA#, 16#53#, 16#21#, 16#6B#, 16#22#, 16#BD#, 16#7F#, 16#A5#, 16#14#, 16#E3#, 16#2C#, 16#1E#, 16#5C#, 16#39#, 16#B1#, 16#E1#, 16#57#, 16#61#, 16#A9#, 16#42#, 16#21#, 16#A7#, 16#29#, 16#FE#, 16#19#, 16#D6#, 16#43#, 16#96#, 16#5A#, 16#6C#, 16#52#, 16#39#, 16#14#, 16#10#, 16#CD#, 16#F8#, 16#AC#, 16#B9#, 16#49#, 16#DB#, 16#C2#, 16#05#, 16#3A#, 16#4B#, 16#1A#, 16#7F#, 16#69#, 16#81#, 16#B6#, 16#8E#, 16#98#, 16#B5#, 16#42#, 16#75#, 16#DB#, 16#2A#, 16#CB#, 16#98#, 16#34#, 16#42#, 16#C3#, 16#A7#, 16#06#, 16#23#, 16#54#, 16#E1#, 16#09#, 16#24#];
+        [16#FD#, 16#61#, 16#00#, 16#00#, 16#1D#, 16#01#, 16#01#, 16#78#, 16#00#, 16#00#, 16#FF#, 16#CA#, 16#9D#, 16#3F#, 16#D8#, 16#57#, 16#43#, 16#DB#, 16#98#, 16#B3#, 16#AF#, 16#70#, 16#71#, 16#4D#, 16#0F#, 16#7C#, 16#43#, 16#0D#, 16#4B#, 16#ED#, 16#5D#, 16#FA#, 16#53#, 16#21#, 16#6B#, 16#22#, 16#BD#, 16#7F#, 16#A5#, 16#14#, 16#E3#, 16#2C#, 16#1E#, 16#5C#, 16#39#, 16#B1#, 16#E1#, 16#57#, 16#61#, 16#A9#, 16#42#, 16#21#, 16#A7#, 16#29#, 16#FE#, 16#19#, 16#D6#, 16#43#, 16#96#, 16#5A#, 16#6C#, 16#52#, 16#39#, 16#14#, 16#10#, 16#CD#, 16#F8#, 16#AC#, 16#B9#, 16#49#, 16#DB#, 16#C2#, 16#05#, 16#3A#, 16#4B#, 16#1A#, 16#7F#, 16#69#, 16#81#, 16#B6#, 16#8E#, 16#98#, 16#B5#, 16#42#, 16#75#, 16#DB#, 16#2A#, 16#CB#, 16#98#, 16#34#, 16#42#, 16#C3#, 16#A7#, 16#06#, 16#23#, 16#54#, 16#E1#, 16#A5#, 16#1A#, 16#9D#, 16#26#, 16#5F#, 16#3E#, 16#C1#, 16#CA#, 16#77#, 16#73#, 16#6A#, 16#AF#];
    begin
       Encode
-        ((Sequence => 28, System => 1, Component => 1, Id => MAVLink.Messages.Log_Data.Id,
+        ((Sequence => 29, System => 1, Component => 1, Id => MAVLink.Messages.Log_Data.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Log_Data.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "LOG_DATA encodes as pymavlink");
@@ -558,12 +576,12 @@ begin
    declare
       use type MAVLink.Messages.Log_Erase.Content;
       C : constant MAVLink.Messages.Log_Erase.Content :=
-        (Target_System => 165, Target_Component => 26);
+        (Target_System => 181, Target_Component => 65);
       Expected : constant Byte_Array (1 .. 14) :=
-        [16#FD#, 16#02#, 16#00#, 16#00#, 16#1D#, 16#01#, 16#01#, 16#79#, 16#00#, 16#00#, 16#A5#, 16#1A#, 16#A4#, 16#F3#];
+        [16#FD#, 16#02#, 16#00#, 16#00#, 16#1E#, 16#01#, 16#01#, 16#79#, 16#00#, 16#00#, 16#B5#, 16#41#, 16#69#, 16#97#];
    begin
       Encode
-        ((Sequence => 29, System => 1, Component => 1, Id => MAVLink.Messages.Log_Erase.Id,
+        ((Sequence => 30, System => 1, Component => 1, Id => MAVLink.Messages.Log_Erase.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Log_Erase.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "LOG_ERASE encodes as pymavlink");
@@ -575,12 +593,12 @@ begin
    declare
       use type MAVLink.Messages.Log_Request_End.Content;
       C : constant MAVLink.Messages.Log_Request_End.Content :=
-        (Target_System => 157, Target_Component => 38);
+        (Target_System => 32, Target_Component => 76);
       Expected : constant Byte_Array (1 .. 14) :=
-        [16#FD#, 16#02#, 16#00#, 16#00#, 16#1E#, 16#01#, 16#01#, 16#7A#, 16#00#, 16#00#, 16#9D#, 16#26#, 16#84#, 16#32#];
+        [16#FD#, 16#02#, 16#00#, 16#00#, 16#1F#, 16#01#, 16#01#, 16#7A#, 16#00#, 16#00#, 16#20#, 16#4C#, 16#61#, 16#92#];
    begin
       Encode
-        ((Sequence => 30, System => 1, Component => 1, Id => MAVLink.Messages.Log_Request_End.Id,
+        ((Sequence => 31, System => 1, Component => 1, Id => MAVLink.Messages.Log_Request_End.Id,
           Compat_Flags => 0),
          MAVLink.Messages.Log_Request_End.Pack (C), Frame, Last);
       Check (Frame (1 .. Last) = Expected, "LOG_REQUEST_END encodes as pymavlink");
@@ -588,5 +606,5 @@ begin
       Check (MAVLink.Messages.Log_Request_End.Unpack (Received (P)) = C, "LOG_REQUEST_END unpacks");
    end;
 
-   Ada.Text_IO.Put_Line ("31 generated messages match pymavlink");
+   Ada.Text_IO.Put_Line ("32 generated messages match pymavlink");
 end Test_Messages;
