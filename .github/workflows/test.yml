@@ -1,0 +1,55 @@
+name: test
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Alire
+        run: |
+          curl -fsSL -o /tmp/alr.zip https://github.com/alire-project/alire/releases/download/v2.1.1/alr-2.1.1-bin-x86_64-linux.zip
+          echo "09c66bcd8c35dd4b97b72c3d9b76e44caa6964a2db35aba069f396f00f1f64c7  /tmp/alr.zip" | sha256sum -c -
+          unzip -q /tmp/alr.zip -d /tmp/alr
+          sudo cp -r /tmp/alr/bin/alr /usr/local/bin/alr
+          alr --version
+
+      - name: Cache Alire toolchains and build outputs
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/alire
+          key: "alire-${{ runner.os }}-${{ hashFiles('tests/alire.toml') }}"
+          restore-keys: "alire-${{ runner.os }}-"
+
+      - name: Select pinned toolchain
+        run: |
+          mkdir -p ~/.config/alire
+          printf '[toolchain]\nassistant = false\n' >> ~/.config/alire/settings.toml
+          cd tests && alr -n update
+
+      - name: Check generated code is in sync
+        run: |
+          python3 generator/adamavlink_gen.py definitions/adamavlink.xml generator/messages.txt src docs/messages.md
+          git diff --exit-code -- src docs/messages.md
+
+      - name: Build library (dev mode)
+        run: cd tests && alr -n exec -- gprbuild -p -P ../adamavlink.gpr -XADAMAVLINK_BUILD_MODE=dev
+
+      - name: Build and run tests
+        run: |
+          cd tests && alr -n exec -- gprbuild -p -P adamavlink_tests.gpr -XADAMAVLINK_BUILD_MODE=dev
+          cd tests && bin/test_mavlink && bin/test_messages && bin/test_enums && bin/test_statustext && bin/test_envelope && bin/test_mission && bin/test_ftp
+
+      - name: GNAT 14 compatibility
+        run: sh scripts/test-gnat14.sh
